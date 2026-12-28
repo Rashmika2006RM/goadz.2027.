@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Your Ad - go PAGEZ</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/logo.png">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/logo.png" alt="go PAGEZ" style="height:38px; width:auto; object-fit:contain;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item me-2">
+                        <a class="nav-link text-dark fw-semibold" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item me-2">
+                        <a class="nav-link text-dark fw-semibold" href="all-ads.html">Browse Ads</a>
+                    </li>
+                    <li class="nav-item me-2">
+                        <a class="nav-link text-dark fw-semibold" href="customer-dashboard.html">My Ads</a>
+                    </li>
+                    <li class="nav-item me-2">
+                        <button class="theme-toggle-btn" id="darkModeToggle" title="Toggle Dark/Light Mode">
+                            <i class="fa-solid fa-moon" id="themeIcon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="bg-white border-bottom py-4 mb-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="fw-bold text-dark mb-1">Post a New Ad</h2>
+                    <p class="text-muted mb-0">Fill in the details below to publish your listing across our network.</p>
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <a href="customer-dashboard.html" class="btn btn-outline-primary btn-sm me-1">
+                        <i class="fa-solid fa-sliders me-1"></i> My Ads
+                    </a>
+                    <a href="index.html" class="btn btn-outline-secondary btn-sm">
+                        <i class="fa-solid fa-arrow-left me-1"></i> Home
+                    </a>
+                </div>
+            </div>
+            <div id="postAdAuthBanner" class="mt-3"></div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="container pb-5">
+        <form action="#" method="POST" enctype="multipart/form-data" id="postAdForm">
+            <div class="row g-4">
+                
+                <!-- Left Column: Ad Details & Images -->
+                <div class="col-lg-8" data-aos="fade-up">
+                    
+                    <!-- Item / Product Details Card -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-white py-3 border-0">
+                            <h5 class="fw-bold mb-0 text-primary">
+                                <i class="fa-solid fa-tag me-2"></i>1. Item Details
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            
+                            <!-- Category Selection -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="category" class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="category" required>
+                                        <option value="" selected disabled>Select Category</option>
+                                        <option value="cars">Cars & Vehicles</option>
+                                        <option value="property">Property & Real Estate</option>
+                                        <option value="electronics">Electronics & Gadgets</option>
+                                        <option value="jobs">Jobs & Opportunities</option>
+                                        <option value="mobile">Mobile Phones & Accessories</option>
+                                        <option value="fashion">Fashion & Health</option>
+                                        <option value="pets">Pets & Animals</option>
+                                        <option value="services">Services & Trades</option>
+                                        <option value="home">Home & Living</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="subcategory" class="form-label fw-semibold">Subcategory</label>
+                                    <select class="form-select" id="subcategory">
+                                        <option value="" selected disabled>Select Subcategory</option>
+                                        <!-- Populated via JS based on category -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Ad Title -->
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label for="adTitle" class="form-label fw-semibold mb-0">Ad Title <span class="text-danger">*</span></label>
+                                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill py-0.5 px-2.5" onclick="polishAiTitle()" style="font-size:11px;" title="AI will polish and enhance your title for maximum clicks">
+                                        <i class="fa-solid fa-wand-magic-sparkles text-warning me-1"></i> ✨ AI Title Polish
+                                    </button>
+                                </div>
+                                <input type="text" class="form-control" id="adTitle" placeholder="e.g. Toyota Prius 2018 Low Mileage Excellent Condition" required maxlength="100">
+                                <div class="form-text">Keep it descriptive to get up to 5x more responses.</div>
+                            </div>
+
+                            <!-- Condition & Price -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold d-block">Condition <span class="text-danger">*</span></label>
+                                    <div class="btn-group w-100" role="group">
+                                        <input type="radio" class="btn-check" name="itemCondition" id="condUsed" value="used" checked>
+                                        <label class="btn btn-outline-primary" for="condUsed">Used</label>
+                                        
+                                        <input type="radio" class="btn-check" name="itemCondition" id="condNew" value="new">
+                                        <label class="btn btn-outline-primary" for="condNew">Brand New</label>
+                                        
+                                        <input type="radio" class="btn-check" name="itemCondition" id="condReconditioned" value="reconditioned">
+                                        <label class="btn btn-outline-primary" for="condReconditioned">Reconditioned</label>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="price" class="form-label fw-semibold">Price (LKR / USD) <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text fw-bold">Rs.</span>
+                                        <input type="number" class="form-control" id="price" placeholder="0.00" required>
+                                    </div>
+                                    <div class="form-check mt-2">
+                                        <input class="form-check-input" type="checkbox" id="negotiable">
+                                        <label class="form-check-label text-muted small" for="negotiable">
+                                            Price is Negotiable
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label for="description" class="form-label fw-semibold mb-0">Description <span class="text-danger">*</span></label>
+                                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill py-0.5 px-2.5" onclick="generateAiDescription()" style="font-size:11px;" title="AI will generate a professional, structured advertisement description">
+                                        <i class="fa-solid fa-robot text-primary me-1"></i> ✨ AI Auto-Write Description
+                                    </button>
+                                </div>
+                                <textarea class="form-control" id="description" rows="6" placeholder="Mention key specifications, defects (if any), reason for sale, and maintenance history..." required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Photo Upload Card -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-white py-3 border-0">
+                            <h5 class="fw-bold mb-0 text-primary">
+                                <i class="fa-solid fa-images me-2"></i>2. Upload Photos
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="border border-2 border-dashed rounded p-4 text-center bg-white" id="imageDropzone">
+                                <i class="fa-solid fa-cloud-arrow-up fs-1 text-primary mb-3"></i>
+                                <h5>Drag and drop images here</h5>
+                                <p class="text-muted small">Supports PNG, JPG, JPEG up to 5MB each (Max 10 photos)</p>
+                                <label for="imageUpload" class="btn btn-outline-primary btn-sm px-4">
+                                    <i class="fa-solid fa-folder-open me-1"></i> Browse Files
+                                </label>
+                                <input type="file" id="imageUpload" multiple accept="image/*" class="d-none">
+                            </div>
+
+                            <!-- Image Preview Container -->
+                            <div id="imagePreview" class="row row-cols-3 row-cols-md-5 g-2 mt-3">
+                                <!-- JS handles dynamically adding thumbnails here -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Advertiser Details & Promotion Options -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    
+                    <!-- Advertiser Details Card -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-white py-3 border-0">
+                            <h5 class="fw-bold mb-0 text-primary">
+                                <i class="fa-solid fa-address-card me-2"></i>3. Advertiser Info
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            
+                            <!-- Advertiser Name -->
+                            <div class="mb-3">
+                                <label for="sellerName" class="form-label fw-semibold">Full Name / Business Name <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa-solid fa-user text-muted"></i></span>
+                                    <input type="text" class="form-control" id="sellerName" placeholder="e.g. John Doe" required>
+                                </div>
+                            </div>
+
+                            <!-- Primary Phone Number -->
+                            <div class="mb-3">
+                                <label for="sellerPhone" class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa-solid fa-phone text-muted"></i></span>
+                                    <input type="tel" class="form-control" id="sellerPhone" placeholder="e.g. +94 77 123 4567" required>
+                                </div>
+                                <div class="form-check mt-1">
+                                    <input class="form-check-input" type="checkbox" id="hidePhone">
+                                    <label class="form-check-label text-muted small" for="hidePhone">
+                                        Hide phone number on published ad
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- WhatsApp Number -->
+                            <div class="mb-3">
+                                <label for="sellerWhatsapp" class="form-label fw-semibold">WhatsApp Number</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa-brands fa-whatsapp text-success"></i></span>
+                                    <input type="tel" class="form-control" id="sellerWhatsapp" placeholder="e.g. +94 77 123 4567">
+                                </div>
+                                <div class="form-check mt-1">
+                                    <input class="form-check-input" type="checkbox" id="sameAsPhone">
+                                    <label class="form-check-label text-muted small" for="sameAsPhone">
+                                        Same as primary phone number
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Email Address -->
+                            <div class="mb-3">
+                                <label for="sellerEmail" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa-solid fa-envelope text-muted"></i></span>
+                                    <input type="email" class="form-control" id="sellerEmail" placeholder="name@example.com" required>
+                                </div>
+                            </div>
+
+                            <!-- District / Region -->
+                            <div class="mb-3">
+                                <label for="district" class="form-label fw-semibold">District / Province <span class="text-danger">*</span></label>
+                                <select class="form-select" id="district" required>
+                                    <option value="" selected disabled>Select District</option>
+                                    <option value="colombo">Colombo</option>
+                                    <option value="gampaha">Gampaha</option>
+                                    <option value="kandy">Kandy</option>
+                                    <option value="galle">Galle</option>
+                                    <option value="kurunegala">Kurunegala</option>
+                                </select>
+                            </div>
+
+                            <!-- City / Town -->
+                            <div class="mb-3">
+                                <label for="city" class="form-label fw-semibold">City / Specific Area <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa-solid fa-location-dot text-muted"></i></span>
+                                    <input type="text" class="form-control" id="city" list="postAdCityDatalist" placeholder="Select or type city..." required>
+                                    <datalist id="postAdCityDatalist"></datalist>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold shadow">
+                            <i class="fa-solid fa-paper-plane me-2"></i> Publish Ad Now
+                        </button>
+                        <p class="text-muted text-center small mt-2">
+                            By clicking "Publish Ad Now", you agree to our <a href="#" class="text-decoration-none">Terms & Conditions</a>.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 go PAGEZ. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS App Script -->
+    <script src="js/app.js"></script>
+    
+    <!-- Client-side Logic Script -->
+    <script>
+        AOS.init({ duration: 600, once: true });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const banner = document.getElementById('postAdAuthBanner');
+            if (!banner) return;
+            let user = null;
+            try { user = JSON.parse(localStorage.getItem('currentUser') || 'null'); } catch (e) {}
+            if (user && user.username) {
+                banner.innerHTML = `
+                    <div class="alert alert-success d-flex align-items-center justify-content-between flex-wrap gap-2 py-2 px-3 mb-0 rounded-3 border-0 shadow-sm">
+                        <div class="small">
+                            <i class="fa-solid fa-circle-check me-1"></i>
+                            Posting as <strong>${user.name}</strong> (<code>@${user.username}</code>). You can edit &amp; customize this ad anytime in your Customer Portal.
+                        </div>
+                        <a href="customer-dashboard.html" class="btn btn-sm btn-success fw-semibold rounded-pill px-3">Open Customer Portal</a>
+                    </div>
+                `;
+            } else {
+                banner.innerHTML = `
+                    <div class="alert alert-warning d-flex align-items-center justify-content-between flex-wrap gap-2 py-2 px-3 mb-0 rounded-3 border-0 shadow-sm">
+                        <div class="small">
+                            <i class="fa-solid fa-user-lock me-1"></i>
+                            Want to edit, manage, or customize your ad later? Log in or create a free account first.
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="login.html?redirect=post-ad.html" class="btn btn-sm btn-dark fw-semibold rounded-pill px-3">Customer Login</a>
+                            <a href="register.html" class="btn btn-sm btn-outline-dark fw-semibold rounded-pill px-3">Create Account</a>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+
+        // Quick JS: Automatically copy Phone to WhatsApp if checkbox is checked
+        const sameAsPhoneCheckbox = document.getElementById('sameAsPhone');
+        if (sameAsPhoneCheckbox) {
+            sameAsPhoneCheckbox.addEventListener('change', function() {
+                const phoneInput = document.getElementById('sellerPhone');
+                const whatsappInput = document.getElementById('sellerWhatsapp');
+                if (this.checked && phoneInput && whatsappInput) {
+                    whatsappInput.value = phoneInput.value;
+                }
+            });
+        }
+
+        // =====================================
+        // AI ASSISTANT AD OPTIMIZER & GENERATOR
+        // =====================================
+        function polishAiTitle() {
+            const titleInput = document.getElementById('adTitle');
+            const catSelect = document.getElementById('category');
+            const subSelect = document.getElementById('subcategory');
+
+            let current = titleInput.value.trim();
+            const category = catSelect ? catSelect.value : '';
+            const subcategory = subSelect ? subSelect.value : '';
+
+            if (!current) {
+                if (category === 'cars') current = 'Toyota Prius 2018 Low Mileage';
+                else if (category === 'property') current = 'Luxury 3 Bedroom House with Garden';
+                else if (category === 'electronics') current = 'Sony Bravia 55 Inch 4K Smart TV';
+                else if (category === 'mobile') current = 'Apple iPhone 14 Pro Max 256GB';
+                else current = 'High Quality Item in Great Condition';
+            }
+
+            const enhancements = [
+                'Excellent Condition - Quick Sale',
+                'Single Owner - Fully Maintained',
+                'Genuine Condition - Urgent Sale',
+                'Top Grade - Best Price in Sri Lanka',
+                'Mint Condition with Warranty'
+            ];
+            const pick = enhancements[Math.floor(Math.random() * enhancements.length)];
+
+            let cleaned = current.replace(/\s*-\s*(Excellent|Single|Top|Mint|Genuine|Urgent).*/i, '').trim();
+            titleInput.value = `${cleaned} - ${pick}`;
+            titleInput.classList.add('is-valid');
+            setTimeout(() => titleInput.classList.remove('is-valid'), 1500);
+
+            if (typeof showFloatingToast === 'function') {
+                showFloatingToast('✨ AI Title optimized for maximum buyer clicks!', 'success');
+            }
+        }
+
+        function generateAiDescription() {
+            const descArea = document.getElementById('description');
+            const title = document.getElementById('adTitle')?.value.trim() || 'Item';
+            const cat = document.getElementById('category')?.value || 'general';
+            const subcat = document.getElementById('subcategory')?.value || '';
+            const cond = document.querySelector('input[name="itemCondition"]:checked')?.value || 'used';
+            const price = document.getElementById('price')?.value || '';
+            const location = document.getElementById('sellerLocation')?.value || 'Colombo';
+
+            let condText = cond === 'new' ? 'Brand New in Box' : (cond === 'reconditioned' ? 'Reconditioned / Grade A+' : 'Carefully Used in Excellent Condition');
+
+            let generated = '';
+
+            if (cat === 'cars') {
+                generated = `🚗 VEHICLE OVERVIEW:
+${title}
+• Condition: ${condText}
+• Location: ${location}, Sri Lanka
+${price ? `• Asking Price: Rs. ${Number(price).toLocaleString()} (Negotiable for genuine buyers)` : ''}
+
+⭐ KEY HIGHLIGHTS:
+• Engine & Transmission in 100% running order
+• Fully serviced on schedule with clean service records
+• Original paint, immaculate interior and exterior
+• Clear documents & revenue license up to date
+• Just buy and drive, no pending mechanical repairs
+
+📞 INSPECTION & CONTACT:
+Available for physical inspection upon appointment in ${location}. Genuine buyers are warmly welcomed to call or WhatsApp directly for test drive and immediate closing.`;
+            } else if (cat === 'property') {
+                generated = `🏡 PROPERTY OVERVIEW:
+${title}
+• Property Type: ${subcat || 'Residential Real Estate'}
+• Location: Prime locality in ${location}
+${price ? `• Price: Rs. ${Number(price).toLocaleString()} (Negotiable)` : ''}
+
+⭐ PROPERTY FEATURES:
+• Clear freehold deed (Bim Saviya First Class Title)
+• Wide carpeted road access with peaceful neighborhood
+• Main line water, 3-phase electricity, and high-speed fiber connection
+• Close proximity to leading schools, supermarkets, banks, and public transport
+
+📞 VIEWING & INQUIRIES:
+Inspection can be arranged on prior notice. Please reach out via phone call or WhatsApp to schedule a site visit.`;
+            } else if (cat === 'mobile' || cat === 'electronics') {
+                generated = `📱 SPECIFICATIONS & CONDITION:
+${title}
+• Condition: ${condText}
+• Authentic & original product, 100% genuine
+${price ? `• Price: Rs. ${Number(price).toLocaleString()}` : ''}
+• Location: ${location}
+
+⭐ INCLUDED ACCESSORIES:
+• Complete box with original charging cable & documentation
+• Factory unlocked (works with Dialog, Mobitel, Airtel, Hutch)
+• Battery health / performance tested & verified excellent
+• No screen cracks, zero hardware defects
+
+📞 BUYER INSTRUCTIONS:
+Available for collection in ${location} or secure island-wide cash-on-delivery can be arranged. Contact via call or WhatsApp.`;
+            } else {
+                generated = `📦 PRODUCT DETAILS:
+${title}
+• Category: ${cat.toUpperCase()} ${subcat ? `> ${subcat}` : ''}
+• Condition: ${condText}
+• Location: ${location}
+${price ? `• Price: Rs. ${Number(price).toLocaleString()}` : ''}
+
+⭐ DESCRIPTION & DETAILS:
+• High quality item, meticulously maintained and stored
+• 100% functional with zero defects or issues
+• Reasonable price offered for a quick, hassle-free transaction
+
+📞 CONTACT:
+Feel free to call or WhatsApp anytime for further inquiries, photos, or physical inspection.`;
+            }
+
+            descArea.value = generated;
+            descArea.classList.add('is-valid');
+            setTimeout(() => descArea.classList.remove('is-valid'), 1500);
+
+            if (typeof showFloatingToast === 'function') {
+                showFloatingToast('✨ AI generated a comprehensive, professional description!', 'success');
+            }
+        }
+    </script>
+</body>
+</html>

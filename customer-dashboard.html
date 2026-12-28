@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Portal &amp; My Ads - go PAGEZ</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .portal-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #ea580c 100%);
+            color: #fff;
+            border-radius: 20px;
+            padding: 28px;
+        }
+        .stat-pill {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 14px;
+            padding: 14px 18px;
+            backdrop-filter: blur(8px);
+        }
+        .my-ad-card {
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .my-ad-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08) !important;
+        }
+        .my-ad-thumb {
+            height: 185px;
+            width: 100%;
+            object-fit: cover;
+            background: #0f172a;
+        }
+        .edit-img-thumb {
+            width: 82px;
+            height: 82px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-body-tertiary d-flex flex-column min-vh-100">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body sticky-top shadow-sm border-bottom">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="images/logo.png" alt="go PAGEZ" style="height:38px; width:auto; object-fit:contain;">
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="all-ads.html">Browse Ads</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold text-primary" href="customer-dashboard.html">Customer Portal</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-link text-body-secondary border-0 p-2" id="darkModeToggle" title="Toggle Dark Mode">
+                        <i class="fa-solid fa-moon" id="themeIcon" style="font-size:1.1rem;"></i>
+                    </button>
+                    <a href="post-ad.html" class="btn btn-primary btn-sm fw-bold px-4" style="border-radius:50px;">
+                        <i class="fa-solid fa-plus me-1"></i> Post Ad
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4 flex-grow-1">
+
+        <!-- Guest Gate (shown when not logged in) -->
+        <div id="guestGate" class="row justify-content-center py-5 d-none">
+            <div class="col-md-7 col-lg-5">
+                <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 text-center">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-primary-subtle text-primary rounded-circle mx-auto mb-3" style="width:72px; height:72px; font-size:28px;">
+                        <i class="fa-solid fa-user-lock"></i>
+                    </div>
+                    <h3 class="fw-bold mb-2">Customer Login Required</h3>
+                    <p class="text-muted small mb-4">
+                        Log in with your username and password to post ads, edit &amp; customize your listings, upload photos, and manage your account.
+                    </p>
+                    <div class="d-grid gap-2">
+                        <a href="login.html?redirect=customer-dashboard.html" class="btn btn-primary fw-bold py-2.5">
+                            <i class="fa-solid fa-right-to-bracket me-1"></i> Customer Login
+                        </a>
+                        <a href="register.html" class="btn btn-outline-primary fw-bold py-2.5">
+                            <i class="fa-solid fa-user-plus me-1"></i> Create New Account
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Authenticated Customer Portal -->
+        <div id="portalContent" class="d-none">
+
+            <!-- Portal Header Banner -->
+            <div class="portal-hero shadow-sm mb-4">
+                <div class="row align-items-center g-3">
+                    <div class="col-lg-6">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <div id="portalAvatar" onclick="document.getElementById('tab-profile-btn').click()" title="Click to change profile picture" class="rounded-circle bg-warning text-dark fw-extrabold d-flex align-items-center justify-content-center shadow overflow-hidden" style="width:62px; height:62px; font-size:22px; cursor:pointer; border: 2px solid rgba(255,255,255,0.5);">U</div>
+                            <div>
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    <h3 class="fw-bold mb-0" id="portalName">Customer</h3>
+                                    <span class="badge bg-light text-dark rounded-pill" id="portalRoleBadge">Member</span>
+                                </div>
+                                <div class="small text-white-50">
+                                    Username: <code class="text-warning fw-bold" id="portalUsername">@user</code>
+                                    <span id="portalLocationSpan"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="small text-white-50 mb-0">Manage your classified ads, track views, customize listings, and update your profile photo.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="row g-2 text-center">
+                            <div class="col-6 col-sm-3">
+                                <div class="stat-pill">
+                                    <div class="fs-4 fw-bold" id="statMyTotal">0</div>
+                                    <div class="small text-white-50">Total Ads</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <div class="stat-pill">
+                                    <div class="fs-4 fw-bold text-info" id="statMyActive">0</div>
+                                    <div class="small text-white-50">Active</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <div class="stat-pill">
+                                    <div class="fs-4 fw-bold text-warning" id="statMyFeatured">0</div>
+                                    <div class="small text-white-50">Featured</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <div class="stat-pill">
+                                    <div class="fs-4 fw-bold text-success" id="statMyViews">0</div>
+                                    <div class="small text-white-50"><i class="fa-regular fa-eye me-1"></i>Views</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action & Navigation Tabs -->
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                <ul class="nav nav-pills gap-2" id="portalTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active fw-bold rounded-pill px-4" id="tab-ads-btn" data-bs-toggle="pill" data-bs-target="#tab-ads" type="button">
+                            <i class="fa-solid fa-rectangle-list me-1"></i> My Ads &amp; Customize
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-bold rounded-pill px-4" id="tab-create-btn" data-bs-toggle="pill" data-bs-target="#tab-create" type="button">
+                            <i class="fa-solid fa-plus-circle me-1"></i> Post &amp; Customize Ad
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-bold rounded-pill px-4" id="tab-profile-btn" data-bs-toggle="pill" data-bs-target="#tab-profile" type="button">
+                            <i class="fa-solid fa-user-gear me-1"></i> Profile Settings
+                        </button>
+                    </li>
+                </ul>
+                <div class="d-flex gap-2">
+                    <a href="post-ad.html" class="btn btn-outline-primary btn-sm fw-bold rounded-pill px-3">
+                        <i class="fa-solid fa-wand-magic-sparkles me-1"></i> Full Ad Builder
+                    </a>
+                    <button class="btn btn-outline-danger btn-sm fw-bold rounded-pill px-3" onclick="globalLogout(event)">
+                        <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <div id="portalToastArea"></div>
+
+            <div class="tab-content">
+                <!-- TAB 1: MY ADS & CUSTOMIZE -->
+                <div class="tab-pane fade show active" id="tab-ads">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-dark active" onclick="setMyAdFilter('all', this)">All</button>
+                            <button type="button" class="btn btn-outline-dark" onclick="setMyAdFilter('Approved', this)">Active</button>
+                            <button type="button" class="btn btn-outline-dark" onclick="setMyAdFilter('Sold', this)">Sold</button>
+                            <button type="button" class="btn btn-outline-dark" onclick="setMyAdFilter('Paused', this)">Paused</button>
+                        </div>
+                        <div class="input-group input-group-sm flex-grow-1 flex-sm-grow-0" style="max-width: 280px;">
+                            <span class="input-group-text bg-body"><i class="fa-solid fa-search text-muted"></i></span>
+                            <input type="text" id="myAdsSearch" class="form-control" placeholder="Search by title or Ad #..." oninput="renderMyAds()">
+                        </div>
+                    </div>
+
+                    <div id="myAdsGrid" class="row g-3"></div>
+                </div>
+
+                <!-- TAB 2: QUICK POST & CUSTOMIZE AD -->
+                <div class="tab-pane fade" id="tab-create">
+                    <div class="card border-0 shadow-sm rounded-4 p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <div>
+                                <h5 class="fw-bold mb-1"><i class="fa-solid fa-plus-circle text-primary me-2"></i>Post a New Customized Ad</h5>
+                                <p class="text-muted small mb-0">Publish directly from your Customer Portal — saved immediately to your database account.</p>
+                            </div>
+                        </div>
+                        <form id="quickPostForm" onsubmit="handleQuickPost(event)">
+                            <div class="row g-3">
+                                <div class="col-md-8">
+                                    <label class="form-label small fw-semibold">Ad Title <span class="text-danger">*</span></label>
+                                    <input type="text" id="qpTitle" class="form-control" placeholder="e.g. Honda Civic 2019 Turbo Mint Condition" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">Price (LKR) <span class="text-danger">*</span></label>
+                                    <input type="number" id="qpPrice" class="form-control" placeholder="e.g. 8500000" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">Category <span class="text-danger">*</span></label>
+                                    <select id="qpCategory" class="form-select" required onchange="populateSubcats('qpCategory', 'qpSubcategory')">
+                                        <option value="cars">Cars &amp; Vehicles</option>
+                                        <option value="property">Property</option>
+                                        <option value="electronics">Electronics</option>
+                                        <option value="mobile">Mobile Phones</option>
+                                        <option value="jobs">Jobs</option>
+                                        <option value="fashion">Fashion</option>
+                                        <option value="pets">Pets</option>
+                                        <option value="services">Services</option>
+                                        <option value="home">Home &amp; Living</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">Subcategory</label>
+                                    <select id="qpSubcategory" class="form-select"></select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">Condition</label>
+                                    <select id="qpCondition" class="form-select">
+                                        <option value="Used">Used</option>
+                                        <option value="Brand New">Brand New</option>
+                                        <option value="Reconditioned">Reconditioned</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">District</label>
+                                    <select id="qpDistrict" class="form-select">
+                                        <option value="Colombo">Colombo</option>
+                                        <option value="Gampaha">Gampaha</option>
+                                        <option value="Kandy">Kandy</option>
+                                        <option value="Galle">Galle</option>
+                                        <option value="Kurunegala">Kurunegala</option>
+                                        <option value="Negombo">Negombo</option>
+                                        <option value="Kalutara">Kalutara</option>
+                                        <option value="Matara">Matara</option>
+                                        <option value="Anuradhapura">Anuradhapura</option>
+                                        <option value="Jaffna">Jaffna</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">City / Town</label>
+                                    <input type="text" id="qpCity" list="qpCityDatalist" class="form-control" placeholder="Select or type city...">
+                                    <datalist id="qpCityDatalist"></datalist>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">Contact Phone</label>
+                                    <input type="text" id="qpPhone" class="form-control" placeholder="077 123 4567" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold">Description <span class="text-danger">*</span></label>
+                                    <textarea id="qpDescription" class="form-control" rows="4" placeholder="Describe features, condition, mileage, warranty, etc." required></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Upload Photos (up to 6)</label>
+                                    <input type="file" id="qpImagesInput" class="form-control" accept="image/*" multiple onchange="handleQuickImages(event)">
+                                    <div id="qpImagesPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
+                                </div>
+                                <div class="col-md-6 d-flex flex-column justify-content-center gap-2">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="qpNegotiable">
+                                        <label class="form-check-label small fw-semibold" for="qpNegotiable">Price is Negotiable</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="qpFeatured">
+                                        <label class="form-check-label small fw-semibold" for="qpFeatured">Highlight as Featured Ad</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 pt-2">
+                                    <button type="submit" id="qpSubmitBtn" class="btn btn-primary fw-bold px-4 py-2 rounded-pill">
+                                        <i class="fa-solid fa-paper-plane me-1"></i> Publish Ad to Marketplace
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- TAB 3: PROFILE SETTINGS -->
+                <div class="tab-pane fade" id="tab-profile">
+                    <div class="card border-0 shadow-sm rounded-4 p-4">
+                        <h5 class="fw-bold mb-3"><i class="fa-solid fa-user-gear text-primary me-2"></i>Customize Your Account Profile</h5>
+                        <form id="profileForm" onsubmit="saveCustomerProfile(event)">
+                            <!-- Profile Picture Upload -->
+                            <div class="d-flex align-items-center gap-3 p-3 rounded-4 bg-body-tertiary border mb-4 flex-wrap">
+                                <div id="profAvatarPreview" class="rounded-circle bg-primary text-white fw-bold d-flex align-items-center justify-content-center overflow-hidden shadow-sm" style="width:74px; height:74px; font-size:26px;">U</div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-bold small mb-1">Profile Picture</div>
+                                    <div class="text-muted mb-2" style="font-size:12px;">Upload a profile photo for your account &amp; navbar badge.</div>
+                                    <div class="d-flex gap-2 flex-wrap">
+                                        <label class="btn btn-outline-primary btn-sm rounded-pill fw-semibold mb-0" style="cursor:pointer;">
+                                            <i class="fa-solid fa-camera me-1"></i> Upload Photo
+                                            <input type="file" id="profAvatarFile" accept="image/*" class="d-none" onchange="handleProfileAvatarChange(event)">
+                                        </label>
+                                        <button type="button" id="profAvatarClearBtn" class="btn btn-outline-danger btn-sm rounded-pill" onclick="clearProfileAvatar()">
+                                            <i class="fa-solid fa-trash me-1"></i> Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Username (Database ID)</label>
+                                    <input type="text" id="profUsername" class="form-control bg-body-tertiary" disabled>
+                                    <small class="text-muted">Unique username cannot be changed.</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Full Name <span class="text-danger">*</span></label>
+                                    <input type="text" id="profName" class="form-control" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">Email</label>
+                                    <input type="email" id="profEmail" class="form-control">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">Phone / WhatsApp</label>
+                                    <input type="text" id="profPhone" class="form-control">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">City / District</label>
+                                    <input type="text" id="profLocation" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Business / Shop Name <small class="text-muted">(Optional)</small></label>
+                                    <input type="text" id="profCompany" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">New Password <small class="text-muted">(Leave blank to keep current)</small></label>
+                                    <input type="password" id="profNewPassword" class="form-control" placeholder="Min 4 characters">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold">Seller Bio / About</label>
+                                    <textarea id="profBio" class="form-control" rows="2" placeholder="Tell buyers about yourself or your business..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary fw-bold px-4 py-2 rounded-pill">
+                                        <i class="fa-solid fa-floppy-disk me-1"></i> Save Profile Changes
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Customize / Edit Ad Modal -->
+    <div class="modal fade" id="editAdModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-0 pb-2">
+                    <h5 class="modal-title fw-bold"><i class="fa-solid fa-pen-to-square text-primary me-2"></i>Customize &amp; Edit Ad</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="editAdForm" onsubmit="saveEditedAd(event)">
+                    <div class="modal-body">
+                        <input type="hidden" id="editAdId">
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label small fw-semibold">Ad Title <span class="text-danger">*</span></label>
+                                <input type="text" id="editTitle" class="form-control" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">Listing Status</label>
+                                <select id="editStatus" class="form-select">
+                                    <option value="Approved">Active (Live)</option>
+                                    <option value="Sold">Marked as Sold</option>
+                                    <option value="Paused">Paused (Hidden)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">Category</label>
+                                <select id="editCategory" class="form-select" onchange="populateSubcats('editCategory', 'editSubcategory')">
+                                    <option value="cars">Cars &amp; Vehicles</option>
+                                    <option value="property">Property</option>
+                                    <option value="electronics">Electronics</option>
+                                    <option value="mobile">Mobile Phones</option>
+                                    <option value="jobs">Jobs</option>
+                                    <option value="fashion">Fashion</option>
+                                    <option value="pets">Pets</option>
+                                    <option value="services">Services</option>
+                                    <option value="home">Home &amp; Living</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">Subcategory</label>
+                                <select id="editSubcategory" class="form-select"></select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">Condition</label>
+                                <select id="editCondition" class="form-select">
+                                    <option value="Used">Used</option>
+                                    <option value="Brand New">Brand New</option>
+                                    <option value="Reconditioned">Reconditioned</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">Price (LKR)</label>
+                                <input type="number" id="editPrice" class="form-control" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">District</label>
+                                <select id="editDistrict" class="form-select" required>
+                                    <option value="Colombo">Colombo</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">City / Town</label>
+                                <input type="text" id="editCity" list="editCityDatalist" class="form-control" placeholder="Select or type city..." required>
+                                <datalist id="editCityDatalist"></datalist>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">Contact Phone</label>
+                                <input type="text" id="editPhone" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Seller Name</label>
+                                <input type="text" id="editSellerName" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">WhatsApp Number</label>
+                                <input type="text" id="editWhatsapp" class="form-control">
+                            </div>
+                            <div class="col-12 d-flex flex-wrap gap-4">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="editNegotiable">
+                                    <label class="form-check-label small fw-semibold" for="editNegotiable">Negotiable</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="editFeatured">
+                                    <label class="form-check-label small fw-semibold" for="editFeatured">Featured Highlight</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="editHidePhone">
+                                    <label class="form-check-label small fw-semibold" for="editHidePhone">Hide Phone Number</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Description</label>
+                                <textarea id="editDescription" class="form-control" rows="4" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Photos (Click ★ to set primary or × to remove)</label>
+                                <div id="editImagesList" class="d-flex flex-wrap gap-2 mb-2"></div>
+                                <input type="file" id="editAddImages" class="form-control form-control-sm" accept="image/*" multiple onchange="handleEditAddImages(event)">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary fw-bold rounded-pill px-4">
+                            <i class="fa-solid fa-check me-1"></i> Save Customizations
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-3 mt-auto">
+        <div class="container text-center small text-secondary">
+            &copy; 2026 go PAGEZ. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let currentCustomer = null;
+        let myAdFilter = 'all';
+        let quickPostImages = [];
+        let editAdImages = [];
+        let editModalInstance = null;
+        let pendingProfileAvatar = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initPortal();
+            window.addEventListener('goPagezDbSynced', () => {
+                if (currentCustomer) renderMyAds();
+            });
+        });
+
+        function initPortal() {
+            try {
+                currentCustomer = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            } catch (e) { currentCustomer = null; }
+
+            if (!currentCustomer || !currentCustomer.username) {
+                document.getElementById('guestGate').classList.remove('d-none');
+                document.getElementById('portalContent').classList.add('d-none');
+                return;
+            }
+
+            document.getElementById('guestGate').classList.add('d-none');
+            document.getElementById('portalContent').classList.remove('d-none');
+
+            // Populate header & profile form
+            const displayName = currentCustomer.name || currentCustomer.username;
+            pendingProfileAvatar = currentCustomer.avatar || '';
+            renderAvatarBox(document.getElementById('portalAvatar'), pendingProfileAvatar, displayName);
+            renderAvatarBox(document.getElementById('profAvatarPreview'), pendingProfileAvatar, displayName);
+            document.getElementById('portalName').textContent = displayName;
+            document.getElementById('portalRoleBadge').textContent = currentCustomer.role || 'Member';
+            document.getElementById('portalUsername').textContent = '@' + currentCustomer.username;
+            document.getElementById('portalLocationSpan').textContent = currentCustomer.location ? ` • ${currentCustomer.location}` : '';
+
+            document.getElementById('profUsername').value = currentCustomer.username || '';
+            document.getElementById('profName').value = currentCustomer.name || '';
+            document.getElementById('profEmail').value = currentCustomer.email || '';
+            document.getElementById('profPhone').value = currentCustomer.phone || '';
+            document.getElementById('profLocation').value = currentCustomer.location || '';
+            document.getElementById('profCompany').value = currentCustomer.companyName || '';
+            document.getElementById('profBio').value = currentCustomer.businessBio || '';
+
+            document.getElementById('qpPhone').value = currentCustomer.phone || '';
+            populateSubcats('qpCategory', 'qpSubcategory');
+
+            if (new URLSearchParams(window.location.search).get('posted') === '1') {
+                showPortalAlert('success', 'Your new ad has been published and saved! You can customize it anytime below.');
+            }
+
+            renderMyAds();
+        }
+
+        function populateSubcats(catId, subId, selectedSub = '') {
+            const catVal = document.getElementById(catId).value;
+            const subSel = document.getElementById(subId);
+            const list = (typeof subcategoriesData !== 'undefined' && subcategoriesData[catVal]) ? subcategoriesData[catVal] : [];
+            subSel.innerHTML = '<option value="">General</option>' + list.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+            if (selectedSub) {
+                for (let opt of subSel.options) {
+                    if (opt.value.toLowerCase() === selectedSub.toLowerCase() || opt.textContent.toLowerCase() === selectedSub.toLowerCase()) {
+                        opt.selected = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        function getMyAds() {
+            const db = JSON.parse(localStorage.getItem('classifiedDB') || '{"ads":[]}');
+            const allAds = Array.isArray(db.ads) ? db.ads : [];
+            const uname = (currentCustomer.username || '').trim().toLowerCase();
+            const uemail = (currentCustomer.email || '').trim().toLowerCase();
+            const uid = currentCustomer.id;
+
+            return allAds.filter(ad => {
+                if (ad.ownerId && uid && String(ad.ownerId) === String(uid)) return true;
+                if (ad.ownerUsername && uname && ad.ownerUsername.trim().toLowerCase() === uname) return true;
+                if (uemail && ad.sellerEmail && ad.sellerEmail.trim().toLowerCase() === uemail) return true;
+                return false;
+            });
+        }
+
+        function setMyAdFilter(status, btn) {
+            myAdFilter = status;
+            btn.parentElement.querySelectorAll('button').forEach(b => {
+                b.className = 'btn btn-outline-dark';
+            });
+            btn.className = 'btn btn-dark active';
+            renderMyAds();
+        }
+
+        function renderMyAds() {
+            const myAds = getMyAds();
+            const q = (document.getElementById('myAdsSearch')?.value || '').trim().toLowerCase();
+
+            // Update stats
+            document.getElementById('statMyTotal').textContent = myAds.length;
+            document.getElementById('statMyActive').textContent = myAds.filter(a => !a.status || a.status === 'Approved').length;
+            document.getElementById('statMyFeatured').textContent = myAds.filter(a => a.featured || a.package === 'featured').length;
+            const totalViews = myAds.reduce((sum, a) => sum + Number(a.views || 0), 0);
+            document.getElementById('statMyViews').textContent = totalViews.toLocaleString();
+
+            const filtered = myAds.filter(ad => {
+                const st = ad.status || 'Approved';
+                if (myAdFilter !== 'all' && st !== myAdFilter) return false;
+                if (q && !(ad.title || '').toLowerCase().includes(q) && !(ad.category || '').toLowerCase().includes(q) && !(ad.adNumber || '').toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            const grid = document.getElementById('myAdsGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm rounded-4 p-5 text-center">
+                            <i class="fa-regular fa-rectangle-list fs-1 text-muted mb-3"></i>
+                            <h5 class="fw-bold">No ads found here yet</h5>
+                            <p class="text-muted small mb-3">Post your first listing and customize it anytime from this dashboard.</p>
+                            <div>
+                                <button class="btn btn-primary rounded-pill fw-bold px-4" onclick="document.getElementById('tab-create-btn').click()">
+                                    <i class="fa-solid fa-plus me-1"></i> Post &amp; Customize an Ad
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(ad => {
+                const st = ad.status || 'Approved';
+                const statusBadge = st === 'Approved'
+                    ? '<span class="badge bg-success">Active</span>'
+                    : (st === 'Sold' ? '<span class="badge bg-danger">Sold</span>' : '<span class="badge bg-secondary">Paused</span>');
+                const featBadge = (ad.featured || ad.package === 'featured')
+                    ? '<span class="badge bg-warning text-dark ms-1"><i class="fa-solid fa-star me-1"></i>Featured</span>'
+                    : '';
+                const detailsPage = (ad.categoryKey === 'property' || (ad.category || '').toLowerCase().includes('property'))
+                    ? 'property-ad-details.html'
+                    : 'ad-details.html';
+                const thumb = ad.image || (ad.images && ad.images[0]) || 'https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=600&q=80';
+
+                const adNumBadge = ad.adNumber
+                    ? `<span class="badge bg-dark bg-opacity-75 text-white">${escapeHtml(ad.adNumber)}</span>`
+                    : '';
+
+                return `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card border-0 shadow-sm my-ad-card h-100 bg-body">
+                            <div class="position-relative">
+                                <img src="${escapeHtml(thumb)}" alt="${escapeHtml(ad.title)}" class="my-ad-thumb">
+                                <div class="position-absolute top-0 start-0 m-2">${statusBadge}${featBadge}</div>
+                                ${adNumBadge ? `<div class="position-absolute top-0 end-0 m-2">${adNumBadge}</div>` : ''}
+                            </div>
+                            <div class="card-body d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="small text-muted mb-1">${escapeHtml(ad.category || 'Classified')}${ad.subcategory ? ' &bull; ' + escapeHtml(ad.subcategory) : ''}</div>
+                                    <h6 class="fw-bold mb-1 text-truncate">${escapeHtml(ad.title)}</h6>
+                                    <div class="text-primary fw-bold mb-2">${escapeHtml(ad.price || 'Contact for Price')}</div>
+                                    <div class="d-flex justify-content-between align-items-center small text-muted mb-3">
+                                        <span><i class="fa-solid fa-location-dot me-1"></i>${escapeHtml(ad.location || 'Sri Lanka')}</span>
+                                        <span class="badge bg-primary-subtle text-primary fw-bold"><i class="fa-regular fa-eye me-1"></i>${Number(ad.views || 0)} Views</span>
+                                    </div>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-primary btn-sm fw-bold rounded-pill" onclick="openEditAdModal('${escapeHtml(ad.id)}')">
+                                        <i class="fa-solid fa-sliders me-1"></i> Customize / Edit Ad
+                                    </button>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline-secondary btn-sm flex-fill rounded-pill" onclick="toggleSoldStatus('${escapeHtml(ad.id)}')">
+                                            <i class="fa-solid ${st === 'Sold' ? 'fa-rotate-left' : 'fa-check-double'} me-1"></i>${st === 'Sold' ? 'Reactivate' : 'Mark Sold'}
+                                        </button>
+                                        <a href="${detailsPage}?id=${encodeURIComponent(ad.id)}" class="btn btn-outline-primary btn-sm rounded-pill px-3" title="View Live Ad">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </a>
+                                        <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="deleteMyAd('${escapeHtml(ad.id)}')" title="Delete Ad">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function compressFileToDataUrl(file, cb) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxW = 800;
+                    let w = img.width, h = img.height;
+                    if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+                    const c = document.createElement('canvas');
+                    c.width = w; c.height = h;
+                    c.getContext('2d').drawImage(img, 0, 0, w, h);
+                    cb(c.toDataURL('image/jpeg', 0.72));
+                };
+                img.onerror = () => cb(e.target.result);
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleQuickImages(e) {
+            const files = Array.from(e.target.files).slice(0, 6 - quickPostImages.length);
+            files.forEach(f => compressFileToDataUrl(f, (url) => {
+                quickPostImages.push(url);
+                renderQuickPreviews();
+            }));
+        }
+
+        function renderQuickPreviews() {
+            const el = document.getElementById('qpImagesPreview');
+            el.innerHTML = quickPostImages.map((src, i) => `
+                <div class="position-relative">
+                    <img src="${src}" class="edit-img-thumb border">
+                    <button type="button" class="btn btn-danger btn-sm position-absolute top-0 end-0 p-0 rounded-circle" style="width:20px;height:20px;font-size:11px;" onclick="quickPostImages.splice(${i},1); renderQuickPreviews();">&times;</button>
+                </div>
+            `).join('');
+        }
+
+        async function handleQuickPost(e) {
+            e.preventDefault();
+            const catSel = document.getElementById('qpCategory');
+            const catKey = catSel.value;
+            const catText = catSel.options[catSel.selectedIndex].text;
+            const subText = document.getElementById('qpSubcategory').value;
+            const priceRaw = document.getElementById('qpPrice').value.trim();
+            const negotiable = document.getElementById('qpNegotiable').checked;
+            const featured = document.getElementById('qpFeatured').checked;
+            const city = document.getElementById('qpCity').value.trim();
+            const district = document.getElementById('qpDistrict').value;
+            const loc = city ? `${city}, ${district}` : district;
+
+            let formattedPrice = 'Rs. ' + Number(priceRaw || 0).toLocaleString();
+            if (negotiable) formattedPrice += ' (Negotiable)';
+
+            const fallbackImg = 'https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=600&q=80';
+            const imgs = quickPostImages.length ? [...quickPostImages] : [fallbackImg];
+
+            const newAd = {
+                id: 'ad_' + Date.now(),
+                title: document.getElementById('qpTitle').value.trim(),
+                price: formattedPrice,
+                rawPrice: priceRaw,
+                category: catText,
+                categoryKey: catKey,
+                subcategory: subText,
+                condition: document.getElementById('qpCondition').value,
+                location: loc,
+                city: city,
+                district: district,
+                description: document.getElementById('qpDescription').value.trim(),
+                negotiable: negotiable,
+                featured: featured,
+                package: featured ? 'featured' : 'free',
+                status: 'Approved',
+                image: imgs[0],
+                images: imgs,
+                sellerName: currentCustomer.name || currentCustomer.username,
+                sellerPhone: document.getElementById('qpPhone').value.trim(),
+                sellerWhatsapp: document.getElementById('qpPhone').value.trim(),
+                sellerEmail: currentCustomer.email || '',
+                ownerId: currentCustomer.id,
+                ownerUsername: currentCustomer.username,
+                sellerType: currentCustomer.accountType || 'personal',
+                postedTime: 'Just now',
+                createdAt: new Date().toISOString()
+            };
+
+            await saveNewAdToDb(newAd);
+            e.target.reset();
+            document.getElementById('qpPhone').value = currentCustomer.phone || '';
+            quickPostImages = [];
+            renderQuickPreviews();
+            document.getElementById('tab-ads-btn').click();
+            renderMyAds();
+            showPortalAlert('success', 'New ad published & saved to database!');
+        }
+
+        async function saveNewAdToDb(newAd) {
+            let finalAd = { ...newAd };
+            if (window.location.protocol !== 'file:') {
+                try {
+                    const res = await fetch('/api/ads', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(finalAd)
+                    });
+                    const resData = await res.json().catch(() => null);
+                    if (res.ok && resData && resData.ad) {
+                        finalAd = resData.ad;
+                    }
+                } catch (err) {}
+            }
+            const db = JSON.parse(localStorage.getItem('classifiedDB') || '{"ads":[]}');
+            if (!db.ads) db.ads = [];
+            if (!finalAd.adNumber) {
+                const nextNum = Number(db.nextAdNumber) || (1001 + db.ads.length);
+                finalAd.adNumber = 'AD-' + nextNum;
+                db.nextAdNumber = nextNum + 1;
+            }
+            db.ads.unshift(finalAd);
+            localStorage.setItem('classifiedDB', JSON.stringify(db));
+            syncPublishedAdsFromDB(db);
+        }
+
+        function openEditAdModal(adId) {
+            const db = JSON.parse(localStorage.getItem('classifiedDB') || '{"ads":[]}');
+            const ad = (db.ads || []).find(a => String(a.id) === String(adId));
+            if (!ad) return;
+
+            document.getElementById('editAdId').value = ad.id;
+            document.getElementById('editTitle').value = ad.title || '';
+            document.getElementById('editStatus').value = ad.status || 'Approved';
+            const catKey = ad.categoryKey || (typeof normalizeCategoryKey === 'function' ? normalizeCategoryKey(ad.category) : 'cars');
+            document.getElementById('editCategory').value = catKey;
+            populateSubcats('editCategory', 'editSubcategory', ad.subcategory || '');
+            document.getElementById('editCondition').value = ad.condition || 'Used';
+
+            const numPrice = ad.rawPrice || String(ad.price || '').replace(/[^0-9]/g, '');
+            document.getElementById('editPrice').value = numPrice;
+            const parsedLoc = String(ad.location || 'Colombo').split(',').map(s => s.trim());
+            const distVal = ad.district || (parsedLoc.length > 1 ? parsedLoc[parsedLoc.length - 1] : parsedLoc[0]) || 'Colombo';
+            const cityVal = ad.city || (parsedLoc.length > 1 ? parsedLoc[0] : '');
+            if (typeof renderDynamicLocations === 'function') renderDynamicLocations();
+            const editDistEl = document.getElementById('editDistrict');
+            if (editDistEl) {
+                if (!Array.from(editDistEl.options).some(o => o.value.toLowerCase() === distVal.toLowerCase())) {
+                    const opt = document.createElement('option');
+                    opt.value = distVal;
+                    opt.textContent = distVal;
+                    editDistEl.appendChild(opt);
+                }
+                editDistEl.value = distVal;
+                if (typeof populateCityDatalist === 'function') {
+                    populateCityDatalist('editDistrict', 'editCityDatalist');
+                }
+            }
+            document.getElementById('editCity').value = cityVal;
+            document.getElementById('editPhone').value = ad.sellerPhone || ad.contact || '';
+            document.getElementById('editSellerName').value = ad.sellerName || currentCustomer.name || '';
+            document.getElementById('editWhatsapp').value = ad.sellerWhatsapp || ad.sellerPhone || '';
+            document.getElementById('editNegotiable').checked = !!ad.negotiable || String(ad.price || '').includes('Negotiable');
+            document.getElementById('editFeatured').checked = !!ad.featured || ad.package === 'featured';
+            document.getElementById('editHidePhone').checked = !!ad.hidePhone;
+            document.getElementById('editDescription').value = ad.description || '';
+
+            editAdImages = Array.isArray(ad.images) && ad.images.length ? [...ad.images] : (ad.image ? [ad.image] : []);
+            renderEditImages();
+
+            if (!editModalInstance) {
+                editModalInstance = new bootstrap.Modal(document.getElementById('editAdModal'));
+            }
+            editModalInstance.show();
+        }
+
+        function renderEditImages() {
+            const box = document.getElementById('editImagesList');
+            if (editAdImages.length === 0) {
+                box.innerHTML = '<small class="text-muted">No photos yet. Upload below.</small>';
+                return;
+            }
+            box.innerHTML = editAdImages.map((src, idx) => `
+                <div class="position-relative border rounded-3 p-1 bg-body-tertiary">
+                    <img src="${escapeHtml(src)}" class="edit-img-thumb">
+                    ${idx === 0 ? '<span class="badge bg-primary position-absolute top-0 start-0 m-1" style="font-size:9px;">Primary</span>' : `<button type="button" class="btn btn-warning btn-sm position-absolute bottom-0 start-0 m-1 p-0 px-1" style="font-size:10px;" title="Make Primary" onclick="makeEditImgPrimary(${idx})"><i class="fa-solid fa-star"></i></button>`}
+                    <button type="button" class="btn btn-danger btn-sm position-absolute top-0 end-0 m-1 p-0 rounded-circle" style="width:20px;height:20px;font-size:11px;" onclick="editAdImages.splice(${idx},1); renderEditImages();">&times;</button>
+                </div>
+            `).join('');
+        }
+
+        function makeEditImgPrimary(idx) {
+            const [picked] = editAdImages.splice(idx, 1);
+            editAdImages.unshift(picked);
+            renderEditImages();
+        }
+
+        function handleEditAddImages(e) {
+            const files = Array.from(e.target.files).slice(0, 8 - editAdImages.length);
+            files.forEach(f => compressFileToDataUrl(f, (url) => {
+                editAdImages.push(url);
+                renderEditImages();
+            }));
+        }
+
+        async function saveEditedAd(e) {
+            e.preventDefault();
+            const adId = document.getElementById('editAdId').value;
+            const catSel = document.getElementById('editCategory');
+            const catKey = catSel.value;
+            const catText = catSel.options[catSel.selectedIndex].text;
+            const subText = document.getElementById('editSubcategory').value;
+            const priceRaw = document.getElementById('editPrice').value.trim();
+            const negotiable = document.getElementById('editNegotiable').checked;
+            const featured = document.getElementById('editFeatured').checked;
+            let formattedPrice = 'Rs. ' + Number(priceRaw || 0).toLocaleString();
+            if (negotiable) formattedPrice += ' (Negotiable)';
+
+            const fallbackImg = 'https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=600&q=80';
+            const finalImgs = editAdImages.length ? [...editAdImages] : [fallbackImg];
+
+            const editDistrict = (document.getElementById('editDistrict').value || 'Colombo').trim();
+            const editCity = (document.getElementById('editCity').value || '').trim();
+            const combinedLoc = editCity ? `${editCity}, ${editDistrict}` : editDistrict;
+
+            const updates = {
+                title: document.getElementById('editTitle').value.trim(),
+                status: document.getElementById('editStatus').value,
+                category: catText,
+                categoryKey: catKey,
+                subcategory: subText,
+                condition: document.getElementById('editCondition').value,
+                price: formattedPrice,
+                rawPrice: priceRaw,
+                district: editDistrict,
+                city: editCity,
+                location: combinedLoc,
+                sellerPhone: document.getElementById('editPhone').value.trim(),
+                contact: document.getElementById('editPhone').value.trim(),
+                sellerName: document.getElementById('editSellerName').value.trim(),
+                sellerWhatsapp: document.getElementById('editWhatsapp').value.trim(),
+                negotiable: negotiable,
+                featured: featured,
+                package: featured ? 'featured' : 'free',
+                hidePhone: document.getElementById('editHidePhone').checked,
+                description: document.getElementById('editDescription').value.trim(),
+                image: finalImgs[0],
+                images: finalImgs,
+                updatedAt: new Date().toISOString()
+            };
+
+            await updateAdInDb(adId, updates);
+            if (editModalInstance) editModalInstance.hide();
+            renderMyAds();
+            showPortalAlert('success', 'Your ad customizations have been saved live!');
+        }
+
+        async function toggleSoldStatus(adId) {
+            const db = JSON.parse(localStorage.getItem('classifiedDB') || '{"ads":[]}');
+            const ad = (db.ads || []).find(a => String(a.id) === String(adId));
+            if (!ad) return;
+            const nextStatus = (ad.status === 'Sold') ? 'Approved' : 'Sold';
+            await updateAdInDb(adId, { status: nextStatus });
+            renderMyAds();
+            showPortalAlert('info', `Ad marked as ${nextStatus === 'Approved' ? 'Active' : 'Sold'}.`);
+        }
+
+        async function updateAdInDb(adId, updates) {
+            if (window.location.protocol !== 'file:') {
+                try {
+                    await fetch('/api/ads/' + encodeURIComponent(adId), {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(updates)
+                    });
+                } catch (err) {}
+            }
+            const db = JSON.parse(localStorage.getItem('classifiedDB') || '{"ads":[]}');
+            if (!db.ads) db.ads = [];
+            const idx = db.ads.findIndex(a => String(a.id) === String(adId));
+            if (idx >= 0) {
+                db.ads[idx] = { ...db.ads[idx], ...updates };
+                localStorage.setItem('classifiedDB', JSON.stringify(db));
+                syncPublishedAdsFromDB(db);
+            }
+        }
+
+        async function deleteMyAd(adId) {
+            if (!confirm('Are you sure you want to permanently delete this ad?')) return;
+            if (window.location.protocol !== 'file:') {
+                try {
+                    await fetch('/api/ads/' + encodeURIComponent(adId), { method: 'DELETE' });
+                } catch (err) {}
+            }
+            const db = JSON.parse(localStorage.getItem('classifiedDB') || '{"ads":[]}');
+            db.ads = (db.ads || []).filter(a => String(a.id) !== String(adId));
+            localStorage.setItem('classifiedDB', JSON.stringify(db));
+            syncPublishedAdsFromDB(db);
+            renderMyAds();
+            showPortalAlert('warning', 'Ad deleted from database.');
+        }
+
+        function syncPublishedAdsFromDB(db) {
+            const active = (db.ads || []).filter(a => !a.status || a.status === 'Approved');
+            localStorage.setItem('publishedAds', JSON.stringify(active));
+            if (typeof notifyLiveSync === 'function') notifyLiveSync();
+        }
+
+        function renderAvatarBox(el, avatarUrl, displayName) {
+            if (!el) return;
+            if (avatarUrl) {
+                el.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(displayName)}" style="width:100%;height:100%;object-fit:cover;">`;
+            } else {
+                el.textContent = (displayName || 'U').charAt(0).toUpperCase();
+            }
+        }
+
+        function handleProfileAvatarChange(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const size = 240;
+                    const c = document.createElement('canvas');
+                    c.width = size; c.height = size;
+                    const ctx = c.getContext('2d');
+                    const minDim = Math.min(img.width, img.height);
+                    const sx = (img.width - minDim) / 2;
+                    const sy = (img.height - minDim) / 2;
+                    ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+                    pendingProfileAvatar = c.toDataURL('image/jpeg', 0.8);
+                    renderAvatarBox(document.getElementById('profAvatarPreview'), pendingProfileAvatar, currentCustomer.name || currentCustomer.username);
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearProfileAvatar() {
+            pendingProfileAvatar = '';
+            renderAvatarBox(document.getElementById('profAvatarPreview'), '', currentCustomer.name || currentCustomer.username);
+            const fileEl = document.getElementById('profAvatarFile');
+            if (fileEl) fileEl.value = '';
+        }
+
+        async function saveCustomerProfile(e) {
+            e.preventDefault();
+            const updates = {
+                name: document.getElementById('profName').value.trim(),
+                email: document.getElementById('profEmail').value.trim().toLowerCase(),
+                phone: document.getElementById('profPhone').value.trim(),
+                location: document.getElementById('profLocation').value.trim(),
+                companyName: document.getElementById('profCompany').value.trim(),
+                businessBio: document.getElementById('profBio').value.trim(),
+                avatar: pendingProfileAvatar !== null ? pendingProfileAvatar : (currentCustomer.avatar || '')
+            };
+            const newPass = document.getElementById('profNewPassword').value;
+            if (newPass) {
+                if (newPass.length < 4) {
+                    showPortalAlert('danger', 'New password must be at least 4 characters.');
+                    return;
+                }
+                updates.password = newPass;
+            }
+
+            if (window.location.protocol !== 'file:' && currentCustomer.id) {
+                try {
+                    const res = await fetch('/api/users/' + encodeURIComponent(currentCustomer.id), {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(updates)
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.ok && data.user) {
+                        currentCustomer = data.user;
+                    }
+                } catch (err) {}
+            }
+
+            currentCustomer = { ...currentCustomer, ...updates };
+            delete currentCustomer.password;
+            localStorage.setItem('currentUser', JSON.stringify(currentCustomer));
+
+            const db = JSON.parse(localStorage.getItem('classifiedDB') || '{"users":[]}');
+            if (db.users) {
+                const idx = db.users.findIndex(u => String(u.id) === String(currentCustomer.id) || (u.username && u.username.toLowerCase() === currentCustomer.username.toLowerCase()));
+                if (idx >= 0) {
+                    db.users[idx] = { ...db.users[idx], ...updates };
+                    localStorage.setItem('classifiedDB', JSON.stringify(db));
+                }
+            }
+
+            document.getElementById('profNewPassword').value = '';
+            if (typeof notifyLiveSync === 'function') notifyLiveSync();
+            document.querySelectorAll('.user-nav-dropdown, .user-nav-item').forEach(el => el.remove());
+            if (typeof initNavbarAuth === 'function') initNavbarAuth();
+            initPortal();
+            showPortalAlert('success', 'Account profile updated in database!');
+        }
+
+        function showPortalAlert(type, msg) {
+            const area = document.getElementById('portalToastArea');
+            area.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show rounded-3 shadow-sm small">${msg}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>`;
+        }
+    </script>
+</body>
+</html>

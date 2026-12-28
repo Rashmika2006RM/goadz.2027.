@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>go PAGEZ - Admin Control Studio</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #060913;
+            --bg-panel: rgba(15, 23, 42, 0.78);
+            --bg-elevated: rgba(30, 41, 59, 0.72);
+            --border-subtle: rgba(148, 163, 184, 0.14);
+            --accent: #fa7b17;
+            --accent-2: #3b82f6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            background:
+                radial-gradient(900px 500px at 85% -10%, rgba(250, 123, 23, 0.14), transparent 60%),
+                radial-gradient(800px 500px at -10% 100%, rgba(59, 130, 246, 0.14), transparent 60%),
+                var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Login Screen */
+        .login-wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .login-box {
+            width: 100%;
+            max-width: 430px;
+            background: var(--bg-panel);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 40px 34px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.65);
+        }
+
+        /* Workspace Layout */
+        .admin-shell {
+            display: flex;
+            min-height: 100vh;
+        }
+        .admin-sidebar {
+            width: 276px;
+            background: rgba(10, 15, 30, 0.92);
+            backdrop-filter: blur(18px);
+            border-right: 1px solid var(--border-subtle);
+            padding: 22px 16px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .brand-pill {
+            background: linear-gradient(135deg, rgba(250,123,23,0.16), rgba(59,130,246,0.14));
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 22px;
+        }
+        .nav-section-lbl {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #64748b;
+            padding: 10px 14px 6px;
+        }
+        .admin-nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            border-radius: 13px;
+            font-weight: 600;
+            font-size: 13.5px;
+            text-align: left;
+            transition: all 0.2s ease;
+            margin-bottom: 4px;
+        }
+        .admin-nav-btn i { width: 18px; text-align: center; font-size: 15px; }
+        .admin-nav-btn:hover {
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            transform: translateX(2px);
+        }
+        .admin-nav-btn.active {
+            background: linear-gradient(135deg, #fa7b17 0%, #ea580c 100%);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(250,123,23,0.32);
+        }
+
+        .admin-main {
+            flex: 1;
+            padding: 26px 30px;
+            overflow-x: hidden;
+        }
+        .admin-topbar {
+            background: var(--bg-panel);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 14px 20px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .live-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 12px #22c55e;
+            display: inline-block;
+            animation: pulseDot 2s infinite;
+        }
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(0.85); }
+        }
+
+        .glass-card {
+            background: var(--bg-panel);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+        }
+        .stat-tile {
+            background: linear-gradient(155deg, rgba(15,23,42,0.92), rgba(30,41,59,0.75));
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .stat-tile:hover { transform: translateY(-2px); border-color: rgba(250,123,23,0.4); }
+        .stat-tile::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--tile-accent, linear-gradient(90deg, #fa7b17, #3b82f6));
+        }
+        .stat-icon-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .form-control, .form-select, .modal-content {
+            background: #131c31 !important;
+            border-color: var(--border-subtle) !important;
+            color: #f8fafc !important;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #fa7b17 !important;
+            box-shadow: 0 0 0 0.2rem rgba(250,123,23,0.18) !important;
+        }
+        .form-control::placeholder { color: #64748b; }
+        .table-dark-custom {
+            --bs-table-bg: transparent;
+            --bs-table-color: #e2e8f0;
+            --bs-table-border-color: rgba(148,163,184,0.12);
+        }
+        .table-dark-custom thead th {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #94a3b8;
+            font-weight: 700;
+            border-bottom-width: 1px;
+        }
+
+        /* Icon Picker Grid */
+        .icon-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+            max-height: 170px;
+            overflow-y: auto;
+            padding: 8px;
+            background: rgba(6, 9, 19, 0.55);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+        }
+        .icon-pick-btn {
+            height: 36px;
+            border-radius: 9px;
+            border: 1px solid transparent;
+            background: rgba(30,41,59,0.65);
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .icon-pick-btn:hover { background: rgba(250,123,23,0.2); color: #fff; }
+        .icon-pick-btn.selected {
+            background: #fa7b17;
+            color: #fff;
+            border-color: #fed7aa;
+            box-shadow: 0 4px 12px rgba(250,123,23,0.4);
+        }
+        .cat-icon-chip {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .admin-sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.72);
+            backdrop-filter: blur(4px);
+            z-index: 1040;
+        }
+        .admin-sidebar-backdrop.show { display: block; }
+        .admin-mobile-tabs {
+            display: none;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 16px;
+            scrollbar-width: none;
+        }
+        .admin-mobile-tabs::-webkit-scrollbar { display: none; }
+        .admin-mobile-tab-pill {
+            white-space: nowrap;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 14px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-panel);
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+        .admin-mobile-tab-pill.active {
+            background: linear-gradient(135deg, #fa7b17 0%, #ea580c 100%);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        @media (max-width: 991px) {
+            .admin-shell { flex-direction: column; }
+            .admin-sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 280px;
+                max-width: 85vw;
+                height: 100vh;
+                z-index: 1050;
+                transform: translateX(-105%);
+                transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+                box-shadow: 20px 0 50px rgba(0, 0, 0, 0.6);
+            }
+            .admin-sidebar.mobile-open { transform: translateX(0); }
+            .admin-main { padding: 14px 12px; min-width: 0; width: 100%; }
+            .admin-mobile-tabs { display: flex; }
+        }
+        @media (max-width: 575.98px) {
+            .login-box { padding: 28px 20px; border-radius: 18px; }
+            .glass-card { padding: 16px; border-radius: 14px; }
+            .stat-tile { padding: 15px; border-radius: 14px; }
+            .admin-topbar { padding: 12px 14px; border-radius: 14px; margin-bottom: 14px; }
+            .icon-picker-grid { grid-template-columns: repeat(5, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ADMIN LOGIN GATE -->
+    <div id="adminLoginView" class="login-wrap">
+        <div class="login-box">
+            <div class="text-center mb-4">
+                <img src="images/logo.png" alt="go PAGEZ" style="height:44px; object-fit:contain;" class="mb-3">
+                <div>
+                    <span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 rounded-pill px-3 py-1 mb-2">
+                        <i class="fa-solid fa-shield-halved me-1"></i> Isolated Admin Studio
+                    </span>
+                </div>
+                <h4 class="fw-bold mb-1">Admin Control Panel</h4>
+                <p class="small text-secondary mb-0">Sign in to manage categories, users, ads, reports, and live site design</p>
+            </div>
+
+            <div id="adminLoginAlert" class="alert d-none small py-2 rounded-3"></div>
+
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold text-light">Admin Username</label>
+                    <input type="text" id="adminUser" class="form-control" placeholder="Username" required autocomplete="username">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold text-light">Password</label>
+                    <input type="password" id="adminPass" class="form-control" placeholder="Password" required autocomplete="current-password">
+                </div>
+                <button type="submit" id="adminLoginBtn" class="btn btn-warning text-dark fw-bold w-100 py-2.5 rounded-pill shadow">
+                    <i class="fa-solid fa-right-to-bracket me-1"></i> Sign In to Admin Studio
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN WORKSPACE -->
+    <div id="adminWorkspace" class="admin-shell d-none">
+        <div id="adminSidebarBackdrop" class="admin-sidebar-backdrop" onclick="toggleAdminMobileMenu(false)"></div>
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="brand-pill d-flex align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <img src="images/logo.png" alt="go PAGEZ" style="height:32px; object-fit:contain;">
+                    <div>
+                        <div class="fw-extrabold small text-white" style="letter-spacing:0.4px;">ADMIN STUDIO</div>
+                        <div class="text-secondary" style="font-size:11px;">Real-Time Control</div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-secondary d-lg-none rounded-circle" style="width:30px;height:30px;padding:0;" onclick="toggleAdminMobileMenu(false)" aria-label="Close menu">&times;</button>
+            </div>
+
+            <div class="flex-grow-1">
+                <div class="nav-section-lbl">Dashboard</div>
+                <button class="admin-nav-btn active" id="nav-overview" onclick="switchAdminTab('overview', this)">
+                    <i class="fa-solid fa-chart-pie"></i> Overview
+                </button>
+                <button class="admin-nav-btn" id="nav-ads" onclick="switchAdminTab('ads', this)">
+                    <i class="fa-solid fa-rectangle-list"></i> Manage Ads
+                </button>
+                <button class="admin-nav-btn" id="nav-reports" onclick="switchAdminTab('reports', this)">
+                    <i class="fa-solid fa-flag text-danger"></i>
+                    <span class="flex-grow-1">Reported Ads</span>
+                    <span id="navReportsBadge" class="badge bg-danger rounded-pill d-none">0</span>
+                </button>
+
+                <div class="nav-section-lbl mt-2">Structure &amp; People</div>
+                <button class="admin-nav-btn" id="nav-categories" onclick="switchAdminTab('categories', this)">
+                    <i class="fa-solid fa-icons text-warning"></i> Categories &amp; Icons
+                </button>
+                <button class="admin-nav-btn" id="nav-locations" onclick="switchAdminTab('locations', this)">
+                    <i class="fa-solid fa-map-location-dot text-success"></i> Districts &amp; Cities
+                </button>
+                <button class="admin-nav-btn" id="nav-users" onclick="switchAdminTab('users', this)">
+                    <i class="fa-solid fa-users text-info"></i> Customers &amp; Users
+                </button>
+
+                <div class="nav-section-lbl mt-2">Appearance &amp; Data</div>
+                <button class="admin-nav-btn" id="nav-customize" onclick="switchAdminTab('customize', this)">
+                    <i class="fa-solid fa-wand-magic-sparkles text-primary"></i> Site Customizer
+                </button>
+                <button class="admin-nav-btn" id="nav-database" onclick="switchAdminTab('database', this)">
+                    <i class="fa-solid fa-database"></i> Database Backup
+                </button>
+            </div>
+
+            <div class="pt-3 border-top border-secondary border-opacity-25 d-grid gap-2 mt-3">
+                <a href="index.html" target="_blank" class="btn btn-outline-light btn-sm rounded-pill fw-semibold">
+                    <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> View Live Site
+                </a>
+                <button class="btn btn-outline-danger btn-sm rounded-pill fw-semibold" onclick="adminLogout()">
+                    <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Topbar -->
+            <div class="admin-topbar">
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-outline-light btn-sm d-lg-none rounded-3 px-2 py-1" onclick="toggleAdminMobileMenu()" aria-label="Open admin menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h4 class="fw-bold mb-0 fs-5 fs-md-4" id="adminPageTitle">Overview</h4>
+                        <div class="small text-secondary d-flex align-items-center gap-2 mt-1">
+                            <span class="live-dot"></span>
+                            <span id="dbStatusBadge">Live Sync Active &bull; data/database.json</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <button class="btn btn-outline-info btn-sm rounded-pill px-3 fw-semibold" onclick="loadAdminDatabase()">
+                        <i class="fa-solid fa-rotate me-1"></i> Sync Now
+                    </button>
+                    <a href="index.html" target="_blank" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold" style="background:#fa7b17; border:none;">
+                        <i class="fa-solid fa-globe me-1"></i> Live Site
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile Quick Tab Strip (<992px) -->
+            <div class="admin-mobile-tabs d-lg-none" id="adminMobileTabs">
+                <button type="button" class="admin-mobile-tab-pill active" data-tab="overview" onclick="switchAdminTab('overview', document.getElementById('nav-overview'))"><i class="fa-solid fa-chart-pie me-1"></i>Overview</button>
+                <button type="button" class="admin-mobile-tab-pill" data-tab="ads" onclick="switchAdminTab('ads', document.getElementById('nav-ads'))"><i class="fa-solid fa-rectangle-list me-1"></i>Ads</button>
+                <button type="button" class="admin-mobile-tab-pill" data-tab="reports" onclick="switchAdminTab('reports', document.getElementById('nav-reports'))"><i class="fa-solid fa-flag me-1"></i>Reports</button>
+                <button type="button" class="admin-mobile-tab-pill" data-tab="categories" onclick="switchAdminTab('categories', document.getElementById('nav-categories'))"><i class="fa-solid fa-icons me-1"></i>Categories</button>
+                <button type="button" class="admin-mobile-tab-pill" data-tab="locations" onclick="switchAdminTab('locations', document.getElementById('nav-locations'))"><i class="fa-solid fa-map-location-dot me-1"></i>Locations</button>
+                <button type="button" class="admin-mobile-tab-pill" data-tab="users" onclick="switchAdminTab('users', document.getElementById('nav-users'))"><i class="fa-solid fa-users me-1"></i>Users</button>
+                <button type="button" class="admin-mobile-tab-pill" data-tab="customize" onclick="switchAdminTab('customize', document.getElementById('nav-customize'))"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>Customize</button>
+                <button type="button" class="admin-mobile-tab-pill" data-tab="database" onclick="switchAdminTab('database', document.getElementById('nav-database'))"><i class="fa-solid fa-database me-1"></i>Backup</button>
+            </div>
+
+            <div id="adminAlertArea"></div>
+
+            <!-- TAB 1: OVERVIEW -->
+            <section id="tab-overview" class="admin-tab">
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-tile" style="--tile-accent: linear-gradient(90deg, #38bdf8, #3b82f6);">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="small text-secondary fw-semibold">Total Ads</span>
+                                <span class="stat-icon-badge bg-info bg-opacity-10 text-info"><i class="fa-solid fa-bullhorn"></i></span>
+                            </div>
+                            <div class="fs-2 fw-extrabold" id="ovTotalAds">0</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-tile" style="--tile-accent: linear-gradient(90deg, #22c55e, #10b981);">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="small text-secondary fw-semibold">Total Ad Views</span>
+                                <span class="stat-icon-badge bg-success bg-opacity-10 text-success"><i class="fa-regular fa-eye"></i></span>
+                            </div>
+                            <div class="fs-2 fw-extrabold" id="ovTotalViews">0</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-tile" style="--tile-accent: linear-gradient(90deg, #fa7b17, #f59e0b);">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="small text-secondary fw-semibold">Registered Users</span>
+                                <span class="stat-icon-badge bg-warning bg-opacity-10 text-warning"><i class="fa-solid fa-users"></i></span>
+                            </div>
+                            <div class="fs-2 fw-extrabold" id="ovTotalUsers">0</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-tile" style="--tile-accent: linear-gradient(90deg, #ef4444, #f43f5e); cursor:pointer;" onclick="document.getElementById('nav-reports').click()">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="small text-secondary fw-semibold">Reported Ads</span>
+                                <span class="stat-icon-badge bg-danger bg-opacity-10 text-danger"><i class="fa-solid fa-flag"></i></span>
+                            </div>
+                            <div class="fs-2 fw-extrabold text-danger" id="ovReports">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="glass-card">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="fw-bold mb-0">Latest Listings</h6>
+                                <button class="btn btn-outline-light btn-sm rounded-pill px-3" onclick="document.getElementById('nav-ads').click()">View All</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-dark-custom table-sm align-middle mb-0 small">
+                                    <thead><tr><th>Title</th><th>Owner</th><th>Price</th><th>Views</th><th>Status</th></tr></thead>
+                                    <tbody id="ovRecentAds"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="glass-card">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="fw-bold mb-0">Registered Users</h6>
+                                <button class="btn btn-outline-light btn-sm rounded-pill px-3" onclick="document.getElementById('nav-users').click()">Manage</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-dark-custom table-sm align-middle mb-0 small">
+                                    <thead><tr><th>User</th><th>Username</th><th>Role</th></tr></thead>
+                                    <tbody id="ovRecentUsers"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: MANAGE ADS -->
+            <section id="tab-ads" class="admin-tab d-none">
+                <div class="glass-card">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <select id="adminAdStatusFilter" class="form-select form-select-sm" style="width:160px;" onchange="renderAdminAds()">
+                            <option value="all">All Statuses</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Sold">Sold</option>
+                            <option value="Paused">Paused</option>
+                        </select>
+                        <input type="text" id="adminAdSearch" class="form-control form-control-sm" style="max-width:260px;" placeholder="Search by Ad #, title, city, or owner..." oninput="renderAdminAds()">
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-dark-custom align-middle small">
+                            <thead>
+                                <tr>
+                                    <th>Ad</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Owner</th>
+                                    <th>Views</th>
+                                    <th>Status</th>
+                                    <th>Featured</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminAdsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: REPORTED ADS -->
+            <section id="tab-reports" class="admin-tab d-none">
+                <div class="glass-card">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-1"><i class="fa-solid fa-flag text-danger me-2"></i>Reported Ads Queue</h5>
+                            <p class="small text-secondary mb-0">Listings flagged via "Report this ad". Inspect, delete the listing, or mark resolved.</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <select id="reportStatusFilter" class="form-select form-select-sm" style="width:140px;" onchange="renderReports()">
+                                <option value="all">All Reports</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Resolved">Resolved</option>
+                            </select>
+                            <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="clearReports()">Clear All</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-dark-custom align-middle small mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Reported Ad</th>
+                                    <th>Reason &amp; Details</th>
+                                    <th>Reporter</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminReportsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: CATEGORIES & ICONS -->
+            <section id="tab-categories" class="admin-tab d-none">
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <div class="glass-card">
+                            <h6 class="fw-bold mb-3" id="catFormHeading"><i class="fa-solid fa-plus-circle text-warning me-2"></i>Add / Edit Category &amp; Icon</h6>
+                            <form id="categoryForm" onsubmit="saveAdminCategory(event)">
+                                <input type="hidden" id="editCatIndex" value="-1">
+                                <div class="row g-2 mb-2">
+                                    <div class="col-7">
+                                        <label class="form-label small">Category Name <span class="text-danger">*</span></label>
+                                        <input type="text" id="catNameInput" class="form-control form-control-sm" placeholder="e.g. Cars & Vehicles" required oninput="autoFillCatKey()">
+                                    </div>
+                                    <div class="col-5">
+                                        <label class="form-label small">URL Key <span class="text-danger">*</span></label>
+                                        <input type="text" id="catKeyInput" class="form-control form-control-sm" placeholder="cars" required>
+                                    </div>
+                                </div>
+
+                                <div class="mb-2">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <label class="form-label small mb-0">Pick Category Icon</label>
+                                        <span class="d-inline-flex align-items-center gap-2 small">
+                                            Preview: <span id="catIconLivePreview" class="cat-icon-chip" style="width:30px;height:30px;font-size:14px;background:rgba(250,123,23,0.18);color:#fa7b17;"><i class="fa-solid fa-tag"></i></span>
+                                        </span>
+                                    </div>
+                                    <div class="icon-picker-grid mb-2" id="catIconPickerGrid"></div>
+                                    <div class="row g-2 align-items-center">
+                                        <div class="col-7">
+                                            <input type="text" id="catIconInput" class="form-control form-control-sm" value="fa-solid fa-tag" placeholder="fa-solid fa-car or https://..." required oninput="updateCatIconPreview()">
+                                        </div>
+                                        <div class="col-3">
+                                            <label class="btn btn-outline-info btn-sm w-100 mb-0" style="cursor:pointer;" title="Upload custom PNG/SVG icon">
+                                                <i class="fa-solid fa-upload"></i> Icon
+                                                <input type="file" accept="image/*" class="d-none" onchange="handleCategoryIconUpload(event)">
+                                            </label>
+                                        </div>
+                                        <div class="col-2">
+                                            <input type="color" id="catColorInput" class="form-control form-control-color w-100" value="#fa7b17" oninput="updateCatIconPreview()" title="Icon Color">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small">Subcategories <small class="text-secondary">(comma separated)</small></label>
+                                    <textarea id="catSubcatsInput" class="form-control form-control-sm" rows="2" placeholder="Cars, Vans, Motorbikes"></textarea>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-warning text-dark fw-bold btn-sm flex-fill rounded-pill">Save &amp; Sync Live</button>
+                                    <button type="button" id="catCancelEditBtn" class="btn btn-outline-secondary btn-sm rounded-pill d-none" onclick="resetCategoryForm()">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="glass-card">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h6 class="fw-bold mb-0">Live Marketplace Categories &amp; Icons</h6>
+                                    <div class="small text-secondary">Updates Homepage, Search, Browse Ads, Footer &amp; Post Ad instantly.</div>
+                                </div>
+                            </div>
+                            <div id="adminCategoriesList" class="d-flex flex-column gap-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: CUSTOMERS & USERS -->
+            <section id="tab-users" class="admin-tab d-none">
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <div class="glass-card">
+                            <h6 class="fw-bold mb-3"><i class="fa-solid fa-user-plus text-warning me-2"></i>Add New User</h6>
+                            <form id="adminCreateUserForm" onsubmit="adminCreateUser(event)">
+                                <div class="d-flex align-items-center gap-3 p-2.5 rounded-3 border border-secondary border-opacity-25 mb-3">
+                                    <div id="newUAvatarPreview" class="rounded-circle bg-primary text-white fw-bold d-flex align-items-center justify-content-center overflow-hidden" style="width:46px;height:46px;flex-shrink:0;">U</div>
+                                    <div class="flex-grow-1">
+                                        <div class="small fw-semibold">Profile Picture <small class="text-secondary">(Optional)</small></div>
+                                        <label class="btn btn-outline-info btn-sm mt-1 py-0 px-2" style="font-size:11px;cursor:pointer;">
+                                            <i class="fa-solid fa-camera me-1"></i> Upload Photo
+                                            <input type="file" id="newUAvatarFile" accept="image/*" class="d-none" onchange="handleAdminAvatarFile(event, 'new')">
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small">Username <span class="text-danger">*</span></label>
+                                    <input type="text" id="newUUsername" class="form-control form-control-sm" placeholder="Unique username" required>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small">Full Name <span class="text-danger">*</span></label>
+                                    <input type="text" id="newUName" class="form-control form-control-sm" placeholder="Full Name" required>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small">Password <span class="text-danger">*</span></label>
+                                    <input type="password" id="newUPass" class="form-control form-control-sm" placeholder="Password (min 4 chars)" required>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-6">
+                                        <label class="form-label small">Email</label>
+                                        <input type="email" id="newUEmail" class="form-control form-control-sm" placeholder="Optional">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label small">Phone</label>
+                                        <input type="text" id="newUPhone" class="form-control form-control-sm" placeholder="07X...">
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <label class="form-label small">Location</label>
+                                        <input type="text" id="newULocation" class="form-control form-control-sm" value="Colombo">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label small">Role</label>
+                                        <select id="newURole" class="form-select form-select-sm">
+                                            <option value="Member">Member</option>
+                                            <option value="Advertiser">Advertiser</option>
+                                            <option value="Admin">Admin</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-warning text-dark fw-bold btn-sm w-100 rounded-pill py-2">
+                                    <i class="fa-solid fa-user-plus me-1"></i> Create User &amp; Sync Live
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="glass-card">
+                            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                                <h6 class="fw-bold mb-0">All Registered Accounts</h6>
+                                <input type="text" id="adminUserSearch" class="form-control form-control-sm" style="max-width:240px;" placeholder="Filter username or name..." oninput="renderAdminUsers()">
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-dark-custom align-middle small">
+                                    <thead><tr><th>Profile</th><th>Username</th><th>Contact</th><th>Role</th><th>Ads</th><th class="text-end">Actions</th></tr></thead>
+                                    <tbody id="adminUsersBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5B: DISTRICTS & CITIES -->
+            <section id="tab-locations" class="admin-tab d-none">
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <div class="glass-card">
+                            <h6 class="fw-bold mb-3" id="locFormHeading"><i class="fa-solid fa-map-location-dot text-success me-2"></i>Add / Edit District &amp; Cities</h6>
+                            <form id="locationForm" onsubmit="saveAdminDistrict(event)">
+                                <input type="hidden" id="editLocIndex" value="-1">
+                                <div class="mb-3">
+                                    <label class="form-label small">District Name <span class="text-danger">*</span></label>
+                                    <input type="text" id="locDistrictInput" class="form-control form-control-sm" placeholder="e.g. Colombo, Kandy, Galle" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small">Cities / Towns (comma-separated)</label>
+                                    <textarea id="locCitiesInput" class="form-control form-control-sm" rows="4" placeholder="Colombo 01, Dehiwala, Nugegoda, Maharagama"></textarea>
+                                    <div class="small text-secondary mt-1" style="font-size:11px;">Users see these cities as suggestions when selecting this district in Search and Post Ad.</div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-success flex-grow-1 fw-bold btn-sm rounded-pill py-2">
+                                        <i class="fa-solid fa-floppy-disk me-1"></i> Save District &amp; Sync Live
+                                    </button>
+                                    <button type="button" id="locCancelEditBtn" class="btn btn-outline-secondary btn-sm rounded-pill d-none" onclick="resetLocationForm()">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="glass-card">
+                            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                                <h6 class="fw-bold mb-0">Live Districts &amp; Cities (<span id="adminDistCount">0</span>)</h6>
+                                <input type="text" id="adminLocSearch" class="form-control form-control-sm" style="max-width:220px;" placeholder="Filter district or city..." oninput="renderAdminLocations()">
+                            </div>
+                            <div id="adminLocationsList" class="d-flex flex-column gap-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: SITE CUSTOMIZER -->
+            <section id="tab-customize" class="admin-tab d-none">
+                <form onsubmit="saveSiteConfigAdmin(event)" class="d-flex flex-column gap-4">
+                    <!-- 1. Colors -->
+                    <div class="glass-card">
+                        <h6 class="fw-bold mb-3"><i class="fa-solid fa-palette text-warning me-2"></i>1. Website Colors &amp; Theme</h6>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <div class="p-2 px-3 rounded-3 border border-success border-opacity-25 bg-success bg-opacity-10 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div class="form-check form-switch mb-0">
+                                        <input type="checkbox" class="form-check-input" role="switch" id="cfgStatsAutoUpdate" checked onchange="toggleAutoStatsFields()">
+                                        <label class="form-check-label small fw-bold text-success" for="cfgStatsAutoUpdate">
+                                            <i class="fa-solid fa-bolt me-1"></i> Auto-Update Hero Stats from Live Database (Active Listings, Sellers &amp; Categories)
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-success bg-opacity-25 text-success" id="liveStatsPreviewBadge">Live Sync Enabled</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small">Primary Brand Color</label>
+                                <input type="color" id="cfgPrimary" class="form-control form-control-color w-100" value="#FA7B17">
+                            </div>
+                            <div class="col-12">
+                                <div class="p-2 px-3 rounded-3 border border-success border-opacity-25 bg-success bg-opacity-10 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div class="form-check form-switch mb-0">
+                                        <input type="checkbox" class="form-check-input" role="switch" id="cfgStatsAutoUpdate" checked onchange="toggleAutoStatsFields()">
+                                        <label class="form-check-label small fw-bold text-success" for="cfgStatsAutoUpdate">
+                                            <i class="fa-solid fa-bolt me-1"></i> Auto-Update Hero Stats from Live Database (Active Listings, Sellers &amp; Categories)
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-success bg-opacity-25 text-success" id="liveStatsPreviewBadge">Live Sync Enabled</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small">Accent Color</label>
+                                <input type="color" id="cfgAccent" class="form-control form-control-color w-100" value="#1E4BB8">
+                            </div>
+                            <div class="col-12">
+                                <div class="p-2 px-3 rounded-3 border border-success border-opacity-25 bg-success bg-opacity-10 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div class="form-check form-switch mb-0">
+                                        <input type="checkbox" class="form-check-input" role="switch" id="cfgStatsAutoUpdate" checked onchange="toggleAutoStatsFields()">
+                                        <label class="form-check-label small fw-bold text-success" for="cfgStatsAutoUpdate">
+                                            <i class="fa-solid fa-bolt me-1"></i> Auto-Update Hero Stats from Live Database (Active Listings, Sellers &amp; Categories)
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-success bg-opacity-25 text-success" id="liveStatsPreviewBadge">Live Sync Enabled</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small">Highlight Text Color</label>
+                                <input type="color" id="cfgHighlightColor" class="form-control form-control-color w-100" value="#fb923c">
+                            </div>
+                            <div class="col-12">
+                                <div class="p-2 px-3 rounded-3 border border-success border-opacity-25 bg-success bg-opacity-10 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div class="form-check form-switch mb-0">
+                                        <input type="checkbox" class="form-check-input" role="switch" id="cfgStatsAutoUpdate" checked onchange="toggleAutoStatsFields()">
+                                        <label class="form-check-label small fw-bold text-success" for="cfgStatsAutoUpdate">
+                                            <i class="fa-solid fa-bolt me-1"></i> Auto-Update Hero Stats from Live Database (Active Listings, Sellers &amp; Categories)
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-success bg-opacity-25 text-success" id="liveStatsPreviewBadge">Live Sync Enabled</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small">Footer Background</label>
+                                <input type="color" id="cfgFooterBg" class="form-control form-control-color w-100" value="#0f172a">
+                            </div>
+                            <div class="col-12">
+                                <div class="p-2 px-3 rounded-3 border border-success border-opacity-25 bg-success bg-opacity-10 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div class="form-check form-switch mb-0">
+                                        <input type="checkbox" class="form-check-input" role="switch" id="cfgStatsAutoUpdate" checked onchange="toggleAutoStatsFields()">
+                                        <label class="form-check-label small fw-bold text-success" for="cfgStatsAutoUpdate">
+                                            <i class="fa-solid fa-bolt me-1"></i> Auto-Update Hero Stats from Live Database (Active Listings, Sellers &amp; Categories)
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-success bg-opacity-25 text-success" id="liveStatsPreviewBadge">Live Sync Enabled</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small">Top Hero Gradient Start</label>
+                                <input type="color" id="cfgHeroGradStart" class="form-control form-control-color w-100" value="#0f172a">
+                            </div>
+                            <div class="col-12">
+                                <div class="p-2 px-3 rounded-3 border border-success border-opacity-25 bg-success bg-opacity-10 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div class="form-check form-switch mb-0">
+                                        <input type="checkbox" class="form-check-input" role="switch" id="cfgStatsAutoUpdate" checked onchange="toggleAutoStatsFields()">
+                                        <label class="form-check-label small fw-bold text-success" for="cfgStatsAutoUpdate">
+                                            <i class="fa-solid fa-bolt me-1"></i> Auto-Update Hero Stats from Live Database (Active Listings, Sellers &amp; Categories)
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-success bg-opacity-25 text-success" id="liveStatsPreviewBadge">Live Sync Enabled</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small">Top Hero Gradient Mid</label>
+                                <input type="color" id="cfgHeroGradMid" class="form-control form-control-color w-100" value="#1e3a8a">
+                            </div>
+                            <div class="col-12">
+                                <div class="p-2 px-3 rounded-3 border border-success border-opacity-25 bg-success bg-opacity-10 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div class="form-check form-switch mb-0">
+                                        <input type="checkbox" class="form-check-input" role="switch" id="cfgStatsAutoUpdate" checked onchange="toggleAutoStatsFields()">
+                                        <label class="form-check-label small fw-bold text-success" for="cfgStatsAutoUpdate">
+                                            <i class="fa-solid fa-bolt me-1"></i> Auto-Update Hero Stats from Live Database (Active Listings, Sellers &amp; Categories)
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-success bg-opacity-25 text-success" id="liveStatsPreviewBadge">Live Sync Enabled</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small">Top Hero Gradient End</label>
+                                <input type="color" id="cfgHeroGradEnd" class="form-control form-control-color w-100" value="#fa7b17">
+                            </div>
+                            <div class="col-12">
+                                <div class="p-2 px-3 rounded-3 border border-success border-opacity-25 bg-success bg-opacity-10 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div class="form-check form-switch mb-0">
+                                        <input type="checkbox" class="form-check-input" role="switch" id="cfgStatsAutoUpdate" checked onchange="toggleAutoStatsFields()">
+                                        <label class="form-check-label small fw-bold text-success" for="cfgStatsAutoUpdate">
+                                            <i class="fa-solid fa-bolt me-1"></i> Auto-Update Hero Stats from Live Database (Active Listings, Sellers &amp; Categories)
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-success bg-opacity-25 text-success" id="liveStatsPreviewBadge">Live Sync Enabled</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small">Navbar Background <small class="text-secondary">(optional)</small></label>
+                                <div class="d-flex gap-1">
+                                    <input type="color" id="cfgNavBg" class="form-control form-control-color flex-grow-1" value="#ffffff">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('cfgNavBg').dataset.cleared='1'">Auto</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Top Header & Hero -->
+                    <div class="glass-card">
+                        <h6 class="fw-bold mb-3"><i class="fa-solid fa-arrow-up-from-bracket text-info me-2"></i>2. Top Header &amp; Hero Section (Search Bar &amp; Above)</h6>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label small">Site Name</label>
+                                <input type="text" id="cfgSiteName" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label small">Logo Image URL</label>
+                                <input type="text" id="cfgLogoUrl" class="form-control form-control-sm" placeholder="images/logo.png">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small">Logo Height (px)</label>
+                                <input type="number" id="cfgLogoHeight" class="form-control form-control-sm" value="40" min="20" max="100">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Top Hero Background Style</label>
+                                <select id="cfgHeroBgType" class="form-select form-select-sm">
+                                    <option value="gradient">Custom Gradient</option>
+                                    <option value="solid">Solid Color</option>
+                                    <option value="image">Custom Image URL</option>
+                                </select>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label small">Hero Background Image URL <small class="text-secondary">(when Image selected)</small></label>
+                                <input type="text" id="cfgHeroBgImage" class="form-control form-control-sm" placeholder="https://...">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Hero Badge Text</label>
+                                <input type="text" id="cfgHeroBadge" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Hero Main Headline</label>
+                                <input type="text" id="cfgHeroHeadline" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Hero Highlight Word</label>
+                                <input type="text" id="cfgHeroHighlight" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small">Hero Subtitle</label>
+                                <input type="text" id="cfgHeroSubtitle" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Search Keyword Placeholder</label>
+                                <input type="text" id="cfgSearchPlaceholder" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Search Location Placeholder</label>
+                                <input type="text" id="cfgSearchLocPlaceholder" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Search Button Label</label>
+                                <input type="text" id="cfgSearchBtnText" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-12">
+                                <div class="p-2 px-3 rounded-3 border border-success border-opacity-25 bg-success bg-opacity-10 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div class="form-check form-switch mb-0">
+                                        <input type="checkbox" class="form-check-input" role="switch" id="cfgStatsAutoUpdate" checked onchange="toggleAutoStatsFields()">
+                                        <label class="form-check-label small fw-bold text-success" for="cfgStatsAutoUpdate">
+                                            <i class="fa-solid fa-bolt me-1"></i> Auto-Update Hero Stats from Live Database (Active Listings, Sellers &amp; Categories)
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-success bg-opacity-25 text-success" id="liveStatsPreviewBadge">Live Sync Enabled</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small">Stat 1</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" id="cfgStat1Num" class="form-control">
+                                    <input type="text" id="cfgStat1Lbl" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="p-2 px-3 rounded-3 border border-success border-opacity-25 bg-success bg-opacity-10 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div class="form-check form-switch mb-0">
+                                        <input type="checkbox" class="form-check-input" role="switch" id="cfgStatsAutoUpdate" checked onchange="toggleAutoStatsFields()">
+                                        <label class="form-check-label small fw-bold text-success" for="cfgStatsAutoUpdate">
+                                            <i class="fa-solid fa-bolt me-1"></i> Auto-Update Hero Stats from Live Database (Active Listings, Sellers &amp; Categories)
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-success bg-opacity-25 text-success" id="liveStatsPreviewBadge">Live Sync Enabled</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small">Stat 2</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" id="cfgStat2Num" class="form-control">
+                                    <input type="text" id="cfgStat2Lbl" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="p-2 px-3 rounded-3 border border-success border-opacity-25 bg-success bg-opacity-10 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div class="form-check form-switch mb-0">
+                                        <input type="checkbox" class="form-check-input" role="switch" id="cfgStatsAutoUpdate" checked onchange="toggleAutoStatsFields()">
+                                        <label class="form-check-label small fw-bold text-success" for="cfgStatsAutoUpdate">
+                                            <i class="fa-solid fa-bolt me-1"></i> Auto-Update Hero Stats from Live Database (Active Listings, Sellers &amp; Categories)
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-success bg-opacity-25 text-success" id="liveStatsPreviewBadge">Live Sync Enabled</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small">Stat 3</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" id="cfgStat3Num" class="form-control">
+                                    <input type="text" id="cfgStat3Lbl" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="p-2 px-3 rounded-3 border border-success border-opacity-25 bg-success bg-opacity-10 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div class="form-check form-switch mb-0">
+                                        <input type="checkbox" class="form-check-input" role="switch" id="cfgStatsAutoUpdate" checked onchange="toggleAutoStatsFields()">
+                                        <label class="form-check-label small fw-bold text-success" for="cfgStatsAutoUpdate">
+                                            <i class="fa-solid fa-bolt me-1"></i> Auto-Update Hero Stats from Live Database (Active Listings, Sellers &amp; Categories)
+                                        </label>
+                                    </div>
+                                    <span class="badge bg-success bg-opacity-25 text-success" id="liveStatsPreviewBadge">Live Sync Enabled</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label class="form-label small">Stat 4</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="text" id="cfgStat4Num" class="form-control">
+                                    <input type="text" id="cfgStat4Lbl" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-md-4 d-flex align-items-end">
+                                <div class="form-check form-switch">
+                                    <input type="checkbox" class="form-check-input" role="switch" id="cfgEnableAnnounce">
+                                    <label class="form-check-label small fw-semibold" for="cfgEnableAnnounce">Top Announcement Bar</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label small">Top Announcement Text</label>
+                                <input type="text" id="cfgAnnounceText" class="form-control form-control-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Bottom / Footer -->
+                    <div class="glass-card">
+                        <h6 class="fw-bold mb-3"><i class="fa-solid fa-shoe-prints text-success me-2"></i>3. Footer &amp; Contact Details (Bottom Section)</h6>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label small">Footer About Description</label>
+                                <textarea id="cfgFooterAbout" class="form-control form-control-sm" rows="2"></textarea>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Contact Column Heading</label>
+                                <input type="text" id="cfgFooterContactHeading" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Contact Phone</label>
+                                <input type="text" id="cfgPhone" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">WhatsApp Number</label>
+                                <input type="text" id="cfgWhatsapp" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Support Email</label>
+                                <input type="email" id="cfgEmail" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Physical Address</label>
+                                <input type="text" id="cfgAddress" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Working Hours</label>
+                                <input type="text" id="cfgWorkingHours" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small">Footer Copyright Text</label>
+                                <input type="text" id="cfgFooterCopyright" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small">Facebook URL</label>
+                                <input type="text" id="cfgSocialFb" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Instagram URL</label>
+                                <input type="text" id="cfgSocialInsta" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">YouTube URL</label>
+                                <input type="text" id="cfgSocialYt" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Twitter / X URL</label>
+                                <input type="text" id="cfgSocialTw" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-12 d-flex flex-wrap gap-4 pt-2">
+                                <div class="form-check form-switch">
+                                    <input type="checkbox" class="form-check-input" role="switch" id="cfgFloatingWa" checked>
+                                    <label class="form-check-label small fw-semibold text-success" for="cfgFloatingWa">Floating WhatsApp Button</label>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input type="checkbox" class="form-check-input" role="switch" id="cfgMaintenance">
+                                    <label class="form-check-label small fw-semibold text-warning" for="cfgMaintenance">Enable Maintenance Mode</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Email OTP / SMTP Settings -->
+                    <div class="glass-card">
+                        <h6 class="fw-bold mb-2"><i class="fa-solid fa-envelope-open-text text-info me-2"></i>4. Password Reset Email OTP (SMTP Configuration)</h6>
+                        <p class="small text-secondary mb-3">Configure an SMTP server to send Forgot Password OTP codes directly to users' email inboxes. When left blank, OTP emails are logged to <code>data/mail_outbox.log</code> with a screen preview.</p>
+                        <div class="row g-3">
+                            <div class="col-md-5">
+                                <label class="form-label small">SMTP Host</label>
+                                <input type="text" id="cfgSmtpHost" class="form-control form-control-sm" placeholder="smtp.gmail.com">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small">SMTP Port</label>
+                                <input type="number" id="cfgSmtpPort" class="form-control form-control-sm" placeholder="587">
+                            </div>
+                            <div class="col-md-4 d-flex align-items-end">
+                                <div class="form-check form-switch mb-1">
+                                    <input type="checkbox" class="form-check-input" role="switch" id="cfgSmtpSsl" checked>
+                                    <label class="form-check-label small fw-semibold" for="cfgSmtpSsl">Enable SSL / TLS</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">SMTP Username / Email</label>
+                                <input type="text" id="cfgSmtpUser" class="form-control form-control-sm" placeholder="no-reply@gopagez.lk">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">SMTP App Password</label>
+                                <input type="password" id="cfgSmtpPass" class="form-control form-control-sm" placeholder="••••••••">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">From Email Address</label>
+                                <input type="email" id="cfgSmtpFrom" class="form-control form-control-sm" placeholder="no-reply@gopagez.lk">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button type="submit" class="btn btn-success fw-bold rounded-pill px-5 py-2 shadow">
+                            <i class="fa-solid fa-floppy-disk me-1"></i> Save &amp; Publish All Customizations Live
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- TAB 7: DATABASE BACKUP -->
+            <section id="tab-database" class="admin-tab d-none">
+                <div class="glass-card" style="max-width: 560px;">
+                    <h6 class="fw-bold mb-2">Separate Database Backup</h6>
+                    <p class="small text-secondary mb-3">Export the live JSON database stored on disk (<code>data/database.json</code>).</p>
+                    <button class="btn btn-primary btn-sm rounded-pill px-4" onclick="exportFullBackup()">
+                        <i class="fa-solid fa-download me-1"></i> Export JSON Backup
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- EDIT USER MODAL -->
+    <div class="modal fade" id="editUserModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border border-secondary border-opacity-25 shadow-lg rounded-4">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="modal-title fw-bold"><i class="fa-solid fa-user-pen text-warning me-2"></i>Edit User Account</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form onsubmit="saveEditedUser(event)">
+                    <div class="modal-body">
+                        <input type="hidden" id="editUId">
+                        <div class="d-flex align-items-center gap-3 p-2.5 rounded-3 border border-secondary border-opacity-25 mb-3">
+                            <div id="editUAvatarPreview" class="rounded-circle bg-primary text-white fw-bold d-flex align-items-center justify-content-center overflow-hidden" style="width:52px;height:52px;flex-shrink:0;">U</div>
+                            <div class="flex-grow-1">
+                                <div class="small fw-semibold">Profile Picture</div>
+                                <div class="d-flex gap-2 mt-1">
+                                    <label class="btn btn-outline-info btn-sm py-0 px-2 mb-0" style="font-size:11px;cursor:pointer;">
+                                        <i class="fa-solid fa-camera me-1"></i> Change Photo
+                                        <input type="file" id="editUAvatarFile" accept="image/*" class="d-none" onchange="handleAdminAvatarFile(event, 'edit')">
+                                    </label>
+                                    <button type="button" class="btn btn-outline-danger btn-sm py-0 px-2" style="font-size:11px;" onclick="clearAdminAvatar('edit')">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <label class="form-label small">Username</label>
+                                <input type="text" id="editUUsername" class="form-control form-control-sm" disabled>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" id="editUName" class="form-control form-control-sm" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small">Email</label>
+                                <input type="email" id="editUEmail" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small">Phone</label>
+                                <input type="text" id="editUPhone" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small">Location</label>
+                                <input type="text" id="editULocation" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small">Role</label>
+                                <select id="editURole" class="form-select form-select-sm">
+                                    <option value="Member">Member</option>
+                                    <option value="Advertiser">Advertiser</option>
+                                    <option value="Admin">Admin</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small">Reset Password <small class="text-secondary">(leave blank to keep)</small></label>
+                                <input type="password" id="editUPass" class="form-control form-control-sm" placeholder="New password">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-secondary border-opacity-25">
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-warning text-dark fw-bold btn-sm rounded-pill px-4">Save &amp; Sync Live</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let adminDb = { ads: [], users: [], categories: [], reports: [], siteCustomConfig: {} };
+        let newUAvatarData = '';
+        let editUAvatarData = '';
+        let editUserModalInst = null;
+
+        let liveSyncChannel = null;
+        try {
+            if (typeof BroadcastChannel !== 'undefined') liveSyncChannel = new BroadcastChannel('goPagezLiveSync');
+        } catch (e) {}
+
+        function broadcastLiveUpdate() {
+            try { if (liveSyncChannel) liveSyncChannel.postMessage({ ts: Date.now() }); } catch (e) {}
+        }
+
+        const PRESET_CATEGORY_ICONS = [
+            'fa-solid fa-car', 'fa-solid fa-motorcycle', 'fa-solid fa-truck', 'fa-solid fa-house',
+            'fa-solid fa-building', 'fa-solid fa-laptop', 'fa-solid fa-desktop', 'fa-solid fa-mobile-screen-button',
+            'fa-solid fa-tv', 'fa-solid fa-camera', 'fa-solid fa-headphones', 'fa-solid fa-briefcase',
+            'fa-solid fa-shirt', 'fa-solid fa-bag-shopping', 'fa-solid fa-gem', 'fa-solid fa-paw',
+            'fa-solid fa-screwdriver-wrench', 'fa-solid fa-couch', 'fa-solid fa-utensils', 'fa-solid fa-graduation-cap',
+            'fa-solid fa-dumbbell', 'fa-solid fa-gamepad', 'fa-solid fa-seedling', 'fa-solid fa-tag'
+        ];
+
+        function esc(s) {
+            return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            buildIconPickerGrid();
+            updateCatIconPreview();
+            const navBgEl = document.getElementById('cfgNavBg');
+            if (navBgEl) navBgEl.addEventListener('input', () => { navBgEl.dataset.cleared = '0'; });
+
+            if (localStorage.getItem('adminLogin') === 'true') {
+                enterAdminWorkspace();
+            }
+            if (liveSyncChannel) {
+                liveSyncChannel.onmessage = () => {
+                    if (localStorage.getItem('adminLogin') === 'true') loadAdminDatabase();
+                };
+            }
+        });
+
+        function buildIconPickerGrid() {
+            const grid = document.getElementById('catIconPickerGrid');
+            if (!grid) return;
+            grid.innerHTML = PRESET_CATEGORY_ICONS.map(ic => `
+                <button type="button" class="icon-pick-btn" data-icon="${ic}" onclick="pickCategoryIcon('${ic}')" title="${ic}">
+                    <i class="${ic}"></i>
+                </button>
+            `).join('');
+        }
+
+        function pickCategoryIcon(ic) {
+            document.getElementById('catIconInput').value = ic;
+            updateCatIconPreview();
+        }
+
+        function updateCatIconPreview() {
+            const ic = document.getElementById('catIconInput').value.trim() || 'fa-solid fa-tag';
+            const color = document.getElementById('catColorInput').value || '#fa7b17';
+            const prev = document.getElementById('catIconLivePreview');
+            if (prev) {
+                prev.style.background = color + '26';
+                prev.style.color = color;
+                if (ic.startsWith('http') || ic.startsWith('data:')) {
+                    prev.innerHTML = `<img src="${esc(ic)}" style="width:20px;height:20px;object-fit:contain;">`;
+                } else {
+                    prev.innerHTML = `<i class="${esc(ic)}"></i>`;
+                }
+            }
+            document.querySelectorAll('#catIconPickerGrid .icon-pick-btn').forEach(btn => {
+                btn.classList.toggle('selected', btn.dataset.icon === ic);
+            });
+        }
+
+        function handleCategoryIconUpload(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const c = document.createElement('canvas');
+                    c.width = 96; c.height = 96;
+                    c.getContext('2d').drawImage(img, 0, 0, 96, 96);
+                    document.getElementById('catIconInput').value = c.toDataURL('image/png');
+                    updateCatIconPreview();
+                };
+                img.onerror = () => {
+                    document.getElementById('catIconInput').value = ev.target.result;
+                    updateCatIconPreview();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('adminUser').value.trim();
+            const password = document.getElementById('adminPass').value;
+            const alertBox = document.getElementById('adminLoginAlert');
+
+            let ok = false;
+            if (window.location.protocol !== 'file:') {
+                try {
+                    const res = await fetch('/api/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ identifier: username, password, adminOnly: true })
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.ok) ok = true;
+                } catch (err) {}
+            }
+
+            if (!ok) {
+                const localDb = JSON.parse(localStorage.getItem('classifiedDB') || '{}');
+                const found = (localDb.users || []).find(u => u.username && u.username.toLowerCase() === username.toLowerCase() && u.password === password && u.role === 'Admin');
+                if (found || (username === 'admin' && password === '12345')) ok = true;
+            }
+
+            if (ok) {
+                localStorage.setItem('adminLogin', 'true');
+                enterAdminWorkspace();
+            } else {
+                alertBox.className = 'alert alert-danger small py-2 rounded-3 d-block';
+                alertBox.textContent = 'Invalid admin username or password.';
+            }
+        }
+
+        function enterAdminWorkspace() {
+            document.getElementById('adminLoginView').classList.add('d-none');
+            document.getElementById('adminWorkspace').classList.remove('d-none');
+            loadAdminDatabase();
+        }
+
+        function adminLogout() {
+            localStorage.removeItem('adminLogin');
+            window.location.reload();
+        }
+
+        function toggleAdminMobileMenu(forceState) {
+            const sidebar = document.getElementById('adminSidebar');
+            const backdrop = document.getElementById('adminSidebarBackdrop');
+            if (!sidebar || !backdrop) return;
+            const shouldOpen = typeof forceState === 'boolean' ? forceState : !sidebar.classList.contains('mobile-open');
+            sidebar.classList.toggle('mobile-open', shouldOpen);
+            backdrop.classList.toggle('show', shouldOpen);
+        }
+
+        function switchAdminTab(name, btn) {
+            document.querySelectorAll('.admin-tab').forEach(s => s.classList.add('d-none'));
+            document.getElementById('tab-' + name).classList.remove('d-none');
+            document.querySelectorAll('.admin-nav-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.querySelectorAll('.admin-mobile-tab-pill').forEach(p => {
+                p.classList.toggle('active', p.dataset.tab === name);
+            });
+            document.getElementById('adminPageTitle').textContent = btn ? btn.textContent.replace(/\d+$/, '').trim() : 'Admin';
+            toggleAdminMobileMenu(false);
+        }
+
+        async function loadAdminDatabase() {
+            if (window.location.protocol !== 'file:') {
+                try {
+                    const res = await fetch('/api/db', { cache: 'no-store' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.ok) {
+                            adminDb = {
+                                ads: data.ads || [],
+                                users: data.users || [],
+                                categories: data.categories || [],
+                                locations: data.locations || [],
+                                nextAdNumber: data.nextAdNumber || 1001,
+                                bookings: data.bookings || [],
+                                reports: data.reports || [],
+                                siteCustomConfig: data.siteCustomConfig || {}
+                            };
+                            localStorage.setItem('classifiedDB', JSON.stringify(adminDb));
+                            localStorage.setItem('publishedAds', JSON.stringify(adminDb.ads.filter(a => !a.status || a.status === 'Approved')));
+                            if (adminDb.siteCustomConfig) {
+                                localStorage.setItem('siteCustomConfig', JSON.stringify(adminDb.siteCustomConfig));
+                            }
+                            renderAllAdminViews();
+                            return;
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            adminDb = JSON.parse(localStorage.getItem('classifiedDB') || '{"ads":[],"users":[],"categories":[],"reports":[]}');
+            adminDb.siteCustomConfig = JSON.parse(localStorage.getItem('siteCustomConfig') || '{}');
+            document.getElementById('dbStatusBadge').textContent = 'Local Browser Storage Mode (Run start-dev.bat for disk DB)';
+            renderAllAdminViews();
+        }
+
+        async function persistAdminDb() {
+            localStorage.setItem('classifiedDB', JSON.stringify(adminDb));
+            localStorage.setItem('publishedAds', JSON.stringify((adminDb.ads || []).filter(a => !a.status || a.status === 'Approved')));
+            if (adminDb.siteCustomConfig) {
+                localStorage.setItem('siteCustomConfig', JSON.stringify(adminDb.siteCustomConfig));
+            }
+            if (window.location.protocol !== 'file:') {
+                try {
+                    await fetch('/api/db', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(adminDb)
+                    });
+                } catch (e) {}
+            }
+            broadcastLiveUpdate();
+        }
+
+        function renderAllAdminViews() {
+            const ads = adminDb.ads || [];
+            const users = adminDb.users || [];
+            const reports = adminDb.reports || [];
+
+            document.getElementById('ovTotalAds').textContent = ads.length;
+            document.getElementById('ovTotalViews').textContent = ads.reduce((sum, a) => sum + Number(a.views || 0), 0).toLocaleString();
+            document.getElementById('ovTotalUsers').textContent = users.length;
+            document.getElementById('ovReports').textContent = reports.length;
+
+            const pendingReports = reports.filter(r => !r.status || r.status === 'Pending').length;
+            const rBadge = document.getElementById('navReportsBadge');
+            if (rBadge) {
+                if (pendingReports > 0) {
+                    rBadge.textContent = pendingReports;
+                    rBadge.classList.remove('d-none');
+                } else {
+                    rBadge.classList.add('d-none');
+                }
+            }
+
+            document.getElementById('ovRecentAds').innerHTML = ads.slice(0, 6).map(a => `
+                <tr>
+                    <td class="text-truncate" style="max-width:220px;">
+                        ${a.adNumber ? `<span class="badge bg-warning bg-opacity-25 text-warning me-1">${esc(a.adNumber)}</span>` : ''}
+                        ${esc(a.title)}
+                    </td>
+                    <td><code>${esc(a.ownerUsername || a.sellerName || '-')}</code></td>
+                    <td>${esc(a.price)}</td>
+                    <td><i class="fa-regular fa-eye me-1 text-info"></i>${Number(a.views || 0)}</td>
+                    <td><span class="badge ${a.status === 'Sold' ? 'bg-danger' : (a.status === 'Paused' ? 'bg-secondary' : 'bg-success')}">${esc(a.status || 'Approved')}</span></td>
+                </tr>
+            `).join('') || '<tr><td colspan="5" class="text-secondary">No ads yet.</td></tr>';
+
+            document.getElementById('ovRecentUsers').innerHTML = users.slice(0, 6).map(u => {
+                const av = u.avatar
+                    ? `<img src="${esc(u.avatar)}" class="rounded-circle object-fit-cover" style="width:28px;height:28px;">`
+                    : `<span class="badge bg-secondary rounded-circle" style="width:28px;height:28px;line-height:20px;">${esc((u.name || u.username || 'U').charAt(0).toUpperCase())}</span>`;
+                return `
+                    <tr>
+                        <td>${av} ${esc(u.name)}</td>
+                        <td><code>@${esc(u.username)}</code></td>
+                        <td><span class="badge ${u.role === 'Admin' ? 'bg-danger' : 'bg-primary'}">${esc(u.role || 'Member')}</span></td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="3" class="text-secondary">No users yet.</td></tr>';
+
+            renderAdminAds();
+            renderReports();
+            renderAdminCategories();
+            renderAdminLocations();
+            renderAdminUsers();
+            fillSiteCustomizerForm();
+        }
+
+        function renderAdminAds() {
+            const stFilter = document.getElementById('adminAdStatusFilter').value;
+            const q = (document.getElementById('adminAdSearch').value || '').trim().toLowerCase();
+            const list = (adminDb.ads || []).filter(a => {
+                const st = a.status || 'Approved';
+                if (stFilter !== 'all' && st !== stFilter) return false;
+                if (q && !(a.title || '').toLowerCase().includes(q) && !(a.adNumber || '').toLowerCase().includes(q) && !(a.city || '').toLowerCase().includes(q) && !(a.district || '').toLowerCase().includes(q) && !(a.ownerUsername || '').toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            document.getElementById('adminAdsBody').innerHTML = list.map(a => `
+                <tr>
+                    <td>
+                        <div class="fw-semibold">
+                            ${a.adNumber ? `<span class="badge bg-warning bg-opacity-25 text-warning me-1">${esc(a.adNumber)}</span>` : ''}
+                            ${esc(a.title)}
+                        </div>
+                        <div class="text-secondary" style="font-size:11px;">${esc(a.city || '')}${a.city && a.district ? ', ' : ''}${esc(a.district || a.location || '')}</div>
+                    </td>
+                    <td>${esc(a.category || '')}</td>
+                    <td>${esc(a.price || '')}</td>
+                    <td><code>${esc(a.ownerUsername || a.sellerName || '-')}</code></td>
+                    <td><span class="badge bg-info bg-opacity-25 text-info"><i class="fa-regular fa-eye me-1"></i>${Number(a.views || 0)}</span></td>
+                    <td>
+                        <select class="form-select form-select-sm" style="width:120px;" onchange="changeAdStatus('${esc(a.id)}', this.value)">
+                            <option value="Approved" ${(a.status || 'Approved') === 'Approved' ? 'selected' : ''}>Approved</option>
+                            <option value="Sold" ${a.status === 'Sold' ? 'selected' : ''}>Sold</option>
+                            <option value="Paused" ${a.status === 'Paused' ? 'selected' : ''}>Paused</option>
+                        </select>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm ${a.featured ? 'btn-warning text-dark' : 'btn-outline-secondary'}" onclick="toggleAdFeatured('${esc(a.id)}')">
+                            <i class="fa-solid fa-star"></i>
+                        </button>
+                    </td>
+                    <td class="text-end">
+                        <button class="btn btn-outline-danger btn-sm" onclick="deleteAdminAd('${esc(a.id)}')"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('') || '<tr><td colspan="8" class="text-center text-secondary py-4">No matching ads.</td></tr>';
+        }
+
+        async function changeAdStatus(adId, newStatus) {
+            const ad = (adminDb.ads || []).find(a => String(a.id) === String(adId));
+            if (!ad) return;
+            ad.status = newStatus;
+            if (window.location.protocol !== 'file:') {
+                await fetch('/api/ads/' + encodeURIComponent(adId), {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                }).catch(() => {});
+            }
+            await persistAdminDb();
+            renderAllAdminViews();
+            showAdminAlert('success', `Ad status updated to ${newStatus} and synced live.`);
+        }
+
+        async function toggleAdFeatured(adId) {
+            const ad = (adminDb.ads || []).find(a => String(a.id) === String(adId));
+            if (!ad) return;
+            ad.featured = !ad.featured;
+            ad.package = ad.featured ? 'featured' : 'free';
+            if (window.location.protocol !== 'file:') {
+                await fetch('/api/ads/' + encodeURIComponent(adId), {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ featured: ad.featured, package: ad.package })
+                }).catch(() => {});
+            }
+            await persistAdminDb();
+            renderAllAdminViews();
+        }
+
+        async function deleteAdminAd(adId) {
+            if (!confirm('Delete this ad permanently?')) return;
+            if (window.location.protocol !== 'file:') {
+                await fetch('/api/ads/' + encodeURIComponent(adId), { method: 'DELETE' }).catch(() => {});
+            }
+            adminDb.ads = (adminDb.ads || []).filter(a => String(a.id) !== String(adId));
+            await persistAdminDb();
+            renderAllAdminViews();
+            showAdminAlert('warning', 'Ad deleted and removed live.');
+        }
+
+        // ============ REPORTED ADS ============
+        function renderReports() {
+            const filter = document.getElementById('reportStatusFilter')?.value || 'all';
+            const reports = (adminDb.reports || []).filter(r => filter === 'all' || (r.status || 'Pending') === filter);
+            const tbody = document.getElementById('adminReportsTableBody');
+            if (!tbody) return;
+
+            tbody.innerHTML = reports.map(r => {
+                const st = r.status || 'Pending';
+                const badge = st === 'Resolved' ? 'bg-success' : 'bg-danger';
+                return `
+                    <tr>
+                        <td>
+                            <div class="fw-semibold text-white">${esc(r.adTitle || 'Listing')}</div>
+                            <div class="text-secondary" style="font-size:11px;">Ad ID: <code>#${esc(r.adId)}</code></div>
+                        </td>
+                        <td>
+                            <span class="badge bg-warning text-dark mb-1">${esc(r.reason)}</span>
+                            ${r.details ? `<div class="text-secondary small">${esc(r.details)}</div>` : ''}
+                        </td>
+                        <td>${esc(r.reporterName || 'Visitor')}</td>
+                        <td class="text-secondary">${esc(r.date || '')}</td>
+                        <td><span class="badge ${badge}">${esc(st)}</span></td>
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm">
+                                <a href="ad-details.html?id=${encodeURIComponent(r.adId)}" target="_blank" class="btn btn-outline-info" title="Inspect Ad"><i class="fa-solid fa-eye"></i></a>
+                                ${st !== 'Resolved' ? `<button class="btn btn-outline-success" title="Mark Resolved" onclick="resolveReport('${esc(r.id)}')"><i class="fa-solid fa-check"></i></button>` : ''}
+                                <button class="btn btn-outline-warning" title="Delete Reported Ad" onclick="deleteReportedAd('${esc(r.adId)}', '${esc(r.id)}')"><i class="fa-solid fa-ban"></i></button>
+                                <button class="btn btn-outline-danger" title="Dismiss Report" onclick="deleteReport('${esc(r.id)}')"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="6" class="text-center text-secondary py-4">No reported ads in queue.</td></tr>';
+        }
+
+        async function resolveReport(repId) {
+            const r = (adminDb.reports || []).find(x => String(x.id) === String(repId));
+            if (!r) return;
+            r.status = 'Resolved';
+            if (window.location.protocol !== 'file:') {
+                await fetch('/api/reports/' + encodeURIComponent(repId), {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: 'Resolved' })
+                }).catch(() => {});
+            }
+            await persistAdminDb();
+            renderAllAdminViews();
+        }
+
+        async function deleteReportedAd(adId, repId) {
+            if (!confirm('Delete the reported ad AND mark this report resolved?')) return;
+            if (window.location.protocol !== 'file:') {
+                await fetch('/api/ads/' + encodeURIComponent(adId), { method: 'DELETE' }).catch(() => {});
+                await fetch('/api/reports/' + encodeURIComponent(repId), {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: 'Resolved' })
+                }).catch(() => {});
+            }
+            adminDb.ads = (adminDb.ads || []).filter(a => String(a.id) !== String(adId));
+            const r = (adminDb.reports || []).find(x => String(x.id) === String(repId));
+            if (r) r.status = 'Resolved';
+            await persistAdminDb();
+            renderAllAdminViews();
+            showAdminAlert('warning', 'Reported ad deleted and report resolved.');
+        }
+
+        async function deleteReport(repId) {
+            if (window.location.protocol !== 'file:') {
+                await fetch('/api/reports/' + encodeURIComponent(repId), { method: 'DELETE' }).catch(() => {});
+            }
+            adminDb.reports = (adminDb.reports || []).filter(x => String(x.id) !== String(repId));
+            await persistAdminDb();
+            renderAllAdminViews();
+        }
+
+        async function clearReports() {
+            if (!confirm('Clear all reports?')) return;
+            adminDb.reports = [];
+            await persistAdminDb();
+            renderAllAdminViews();
+        }
+
+        // ============ CATEGORIES & ICONS ============
+        function normalizeCatObj(item, idx) {
+            if (typeof item === 'string') {
+                return {
+                    key: item.toLowerCase().replace(/[^a-z0-9]/g, ''),
+                    name: item,
+                    icon: 'fa-solid fa-tag',
+                    color: '#fa7b17',
+                    subcategories: []
+                };
+            }
+            return {
+                key: item.key || (item.name || 'cat').toLowerCase().replace(/[^a-z0-9]/g, '') || ('cat_' + idx),
+                name: item.name || 'Category',
+                icon: item.icon || 'fa-solid fa-tag',
+                color: item.color || '#fa7b17',
+                subcategories: Array.isArray(item.subcategories) ? item.subcategories : []
+            };
+        }
+
+        function autoFillCatKey() {
+            const idx = parseInt(document.getElementById('editCatIndex').value, 10);
+            if (idx >= 0) return;
+            const name = document.getElementById('catNameInput').value.trim().toLowerCase();
+            document.getElementById('catKeyInput').value = name.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        }
+
+        function renderAdminCategories() {
+            adminDb.categories = (adminDb.categories || []).map(normalizeCatObj);
+            const listEl = document.getElementById('adminCategoriesList');
+            listEl.innerHTML = adminDb.categories.map((c, i) => {
+                const iconHtml = (c.icon && (c.icon.startsWith('http') || c.icon.startsWith('data:')))
+                    ? `<img src="${esc(c.icon)}" style="width:22px;height:22px;object-fit:contain;">`
+                    : `<i class="${esc(c.icon)}"></i>`;
+                return `
+                    <div class="d-flex align-items-center justify-content-between p-2.5 px-3 rounded-3 border border-secondary border-opacity-25 gap-2">
+                        <div class="d-flex align-items-center gap-3 overflow-hidden">
+                            <span class="cat-icon-chip" style="background:${esc(c.color)}26; color:${esc(c.color)};">
+                                ${iconHtml}
+                            </span>
+                            <div class="overflow-hidden">
+                                <div class="fw-bold text-white text-truncate">${esc(c.name)} <code class="ms-1 text-info" style="font-size:11px;">${esc(c.key)}</code></div>
+                                <div class="text-secondary text-truncate" style="font-size:11px;">${(c.subcategories || []).length ? c.subcategories.map(esc).join(', ') : 'No subcategories'}</div>
+                            </div>
+                        </div>
+                        <div class="btn-group btn-group-sm flex-shrink-0">
+                            <button class="btn btn-outline-secondary" onclick="moveCategory(${i}, -1)" ${i === 0 ? 'disabled' : ''} title="Move Up"><i class="fa-solid fa-arrow-up"></i></button>
+                            <button class="btn btn-outline-secondary" onclick="moveCategory(${i}, 1)" ${i === adminDb.categories.length - 1 ? 'disabled' : ''} title="Move Down"><i class="fa-solid fa-arrow-down"></i></button>
+                            <button class="btn btn-outline-primary" onclick="editCategory(${i})" title="Edit Icon & Name"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn btn-outline-danger" onclick="removeCategory(${i})" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            }).join('') || '<div class="small text-secondary">No categories yet. Add one on the left.</div>';
+        }
+
+        function editCategory(idx) {
+            const c = normalizeCatObj(adminDb.categories[idx], idx);
+            document.getElementById('editCatIndex').value = idx;
+            document.getElementById('catNameInput').value = c.name;
+            document.getElementById('catKeyInput').value = c.key;
+            document.getElementById('catIconInput').value = c.icon;
+            document.getElementById('catColorInput').value = c.color || '#fa7b17';
+            document.getElementById('catSubcatsInput').value = (c.subcategories || []).join(', ');
+            document.getElementById('catFormHeading').innerHTML = `<i class="fa-solid fa-pen text-info me-2"></i>Editing: ${esc(c.name)}`;
+            document.getElementById('catCancelEditBtn').classList.remove('d-none');
+            updateCatIconPreview();
+        }
+
+        function resetCategoryForm() {
+            document.getElementById('categoryForm').reset();
+            document.getElementById('editCatIndex').value = -1;
+            document.getElementById('catIconInput').value = 'fa-solid fa-tag';
+            document.getElementById('catColorInput').value = '#fa7b17';
+            document.getElementById('catFormHeading').innerHTML = `<i class="fa-solid fa-plus-circle text-warning me-2"></i>Add / Edit Category &amp; Icon`;
+            document.getElementById('catCancelEditBtn').classList.add('d-none');
+            updateCatIconPreview();
+        }
+
+        async function saveAdminCategory(e) {
+            e.preventDefault();
+            const idx = parseInt(document.getElementById('editCatIndex').value, 10);
+            const name = document.getElementById('catNameInput').value.trim();
+            const key = document.getElementById('catKeyInput').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+            const icon = document.getElementById('catIconInput').value.trim() || 'fa-solid fa-tag';
+            const color = document.getElementById('catColorInput').value || '#fa7b17';
+            const subcats = document.getElementById('catSubcatsInput').value.split(',').map(s => s.trim()).filter(Boolean);
+
+            if (!name || !key) return;
+            adminDb.categories = (adminDb.categories || []).map(normalizeCatObj);
+
+            const catObj = { key, name, icon, color, subcategories: subcats };
+            if (idx >= 0 && idx < adminDb.categories.length) {
+                adminDb.categories[idx] = catObj;
+            } else {
+                if (adminDb.categories.some(c => c.key === key)) {
+                    showAdminAlert('danger', `Category key "${key}" already exists.`);
+                    return;
+                }
+                adminDb.categories.push(catObj);
+            }
+
+            resetCategoryForm();
+            await persistAdminDb();
+            renderAdminCategories();
+            showAdminAlert('success', `Category "${name}" & icon updated live across the site!`);
+        }
+
+        // ============ DISTRICTS & CITIES ============
+        function getAdminLocations() {
+            if (!Array.isArray(adminDb.locations) || !adminDb.locations.length) {
+                adminDb.locations = [
+                    { district: 'Colombo', cities: ['Colombo 01', 'Colombo 03', 'Colombo 05', 'Dehiwala', 'Nugegoda', 'Maharagama', 'Kottawa', 'Mount Lavinia'] },
+                    { district: 'Gampaha', cities: ['Negombo', 'Gampaha', 'Kadawatha', 'Wattala', 'Kelaniya', 'Ja-Ela'] },
+                    { district: 'Kandy', cities: ['Kandy City', 'Peradeniya', 'Katugastota', 'Gampola'] },
+                    { district: 'Galle', cities: ['Galle Fort', 'Ambalangoda', 'Hikkaduwa', 'Unawatuna'] },
+                    { district: 'Kurunegala', cities: ['Kurunegala', 'Kuliyapitiya', 'Mawathagama'] },
+                    { district: 'Kalutara', cities: ['Kalutara', 'Panadura', 'Horana', 'Beruwala'] },
+                    { district: 'Matara', cities: ['Matara', 'Weligama', 'Akuressa'] },
+                    { district: 'Anuradhapura', cities: ['Anuradhapura', 'Kekirawa', 'Tambuttegama'] },
+                    { district: 'Jaffna', cities: ['Jaffna', 'Chavakachcheri', 'Point Pedro'] },
+                    { district: 'Ratnapura', cities: ['Ratnapura', 'Embilipitiya', 'Balangoda'] }
+                ];
+            }
+            return adminDb.locations;
+        }
+
+        function renderAdminLocations() {
+            const listEl = document.getElementById('adminLocationsList');
+            const countEl = document.getElementById('adminDistCount');
+            if (!listEl) return;
+            const locs = getAdminLocations();
+            if (countEl) countEl.textContent = locs.length;
+            const q = (document.getElementById('adminLocSearch')?.value || '').trim().toLowerCase();
+
+            const indexed = locs.map((item, idx) => ({ item, idx })).filter(({ item }) => {
+                if (!q) return true;
+                return (item.district || '').toLowerCase().includes(q) ||
+                    (item.cities || []).some(c => c.toLowerCase().includes(q));
+            });
+
+            listEl.innerHTML = indexed.map(({ item, idx }) => {
+                const citiesHtml = (item.cities || []).map((c, cIdx) => `
+                    <span class="badge rounded-pill bg-secondary bg-opacity-50 text-light d-inline-flex align-items-center gap-1 py-1 px-2">
+                        ${esc(c)}
+                        <button type="button" class="btn-close btn-close-white" style="font-size:8px;" onclick="removeQuickCity(${idx}, ${cIdx})" aria-label="Remove city"></button>
+                    </span>
+                `).join('') || '<span class="small text-secondary">No cities added yet</span>';
+
+                return `
+                    <div class="p-3 rounded-3 border border-secondary border-opacity-25">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                            <div class="fw-bold text-white"><i class="fa-solid fa-map-pin text-success me-2"></i>${esc(item.district)} <span class="badge bg-success bg-opacity-25 text-success ms-1">${(item.cities || []).length} cities</span></div>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-primary" onclick="editLocationDistrict(${idx})" title="Edit District"><i class="fa-solid fa-pen"></i></button>
+                                <button class="btn btn-outline-danger" onclick="removeLocationDistrict(${idx})" title="Delete District"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-1 mb-2">${citiesHtml}</div>
+                        <div class="input-group input-group-sm mt-2" style="max-width:320px;">
+                            <input type="text" id="quickCityInput-${idx}" class="form-control form-control-sm" placeholder="Add city to ${esc(item.district)}...">
+                            <button class="btn btn-outline-success btn-sm" type="button" onclick="addQuickCity(${idx})"><i class="fa-solid fa-plus"></i> Add City</button>
+                        </div>
+                    </div>
+                `;
+            }).join('') || '<div class="small text-secondary">No matching districts found.</div>';
+        }
+
+        function editLocationDistrict(idx) {
+            const locs = getAdminLocations();
+            const item = locs[idx];
+            if (!item) return;
+            document.getElementById('editLocIndex').value = idx;
+            document.getElementById('locDistrictInput').value = item.district || '';
+            document.getElementById('locCitiesInput').value = (item.cities || []).join(', ');
+            document.getElementById('locFormHeading').innerHTML = `<i class="fa-solid fa-pen text-info me-2"></i>Editing District: ${esc(item.district)}`;
+            document.getElementById('locCancelEditBtn').classList.remove('d-none');
+        }
+
+        function resetLocationForm() {
+            document.getElementById('locationForm').reset();
+            document.getElementById('editLocIndex').value = -1;
+            document.getElementById('locFormHeading').innerHTML = `<i class="fa-solid fa-map-location-dot text-success me-2"></i>Add / Edit District &amp; Cities`;
+            document.getElementById('locCancelEditBtn').classList.add('d-none');
+        }
+
+        async function saveAdminDistrict(e) {
+            e.preventDefault();
+            const idx = parseInt(document.getElementById('editLocIndex').value, 10);
+            const district = document.getElementById('locDistrictInput').value.trim();
+            const cities = document.getElementById('locCitiesInput').value.split(',').map(s => s.trim()).filter(Boolean);
+            if (!district) return;
+
+            const locs = getAdminLocations();
+            const obj = { district, cities: Array.from(new Set(cities)) };
+            if (idx >= 0 && idx < locs.length) {
+                locs[idx] = obj;
+            } else {
+                const existingIdx = locs.findIndex(x => (x.district || '').toLowerCase() === district.toLowerCase());
+                if (existingIdx >= 0) {
+                    locs[existingIdx].cities = Array.from(new Set([...(locs[existingIdx].cities || []), ...obj.cities]));
+                } else {
+                    locs.push(obj);
+                }
+            }
+            resetLocationForm();
+            await persistAdminDb();
+            renderAdminLocations();
+            showAdminAlert('success', `District "${district}" and its cities synced live across the website!`);
+        }
+
+        async function addQuickCity(idx) {
+            const input = document.getElementById('quickCityInput-' + idx);
+            const cityName = (input?.value || '').trim();
+            if (!cityName) return;
+            const locs = getAdminLocations();
+            if (!locs[idx]) return;
+            if (!Array.isArray(locs[idx].cities)) locs[idx].cities = [];
+            if (!locs[idx].cities.some(c => c.toLowerCase() === cityName.toLowerCase())) {
+                locs[idx].cities.push(cityName);
+                await persistAdminDb();
+                renderAdminLocations();
+                showAdminAlert('success', `City "${cityName}" added to ${locs[idx].district} live!`);
+            }
+        }
+
+        async function removeQuickCity(idx, cityIdx) {
+            const locs = getAdminLocations();
+            if (!locs[idx] || !Array.isArray(locs[idx].cities)) return;
+            locs[idx].cities.splice(cityIdx, 1);
+            await persistAdminDb();
+            renderAdminLocations();
+        }
+
+        async function removeLocationDistrict(idx) {
+            const locs = getAdminLocations();
+            if (!locs[idx]) return;
+            const removed = locs.splice(idx, 1);
+            await persistAdminDb();
+            renderAdminLocations();
+            showAdminAlert('warning', `District "${removed[0]?.district || ''}" removed.`);
+        }
+
+        async function moveCategory(idx, dir) {
+            const target = idx + dir;
+            if (target < 0 || target >= adminDb.categories.length) return;
+            const [item] = adminDb.categories.splice(idx, 1);
+            adminDb.categories.splice(target, 0, item);
+            await persistAdminDb();
+            renderAdminCategories();
+        }
+
+        async function removeCategory(idx) {
+            if (!confirm('Delete this category?')) return;
+            adminDb.categories.splice(idx, 1);
+            await persistAdminDb();
+            renderAdminCategories();
+            showAdminAlert('warning', 'Category removed live.');
+        }
+
+        // ============ USERS MANAGEMENT ============
+        function handleAdminAvatarFile(e, mode) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const size = 240;
+                    const c = document.createElement('canvas');
+                    c.width = size; c.height = size;
+                    const ctx = c.getContext('2d');
+                    const minDim = Math.min(img.width, img.height);
+                    ctx.drawImage(img, (img.width - minDim)/2, (img.height - minDim)/2, minDim, minDim, 0, 0, size, size);
+                    const dataUrl = c.toDataURL('image/jpeg', 0.8);
+                    if (mode === 'new') {
+                        newUAvatarData = dataUrl;
+                        document.getElementById('newUAvatarPreview').innerHTML = `<img src="${dataUrl}" style="width:100%;height:100%;object-fit:cover;">`;
+                    } else {
+                        editUAvatarData = dataUrl;
+                        document.getElementById('editUAvatarPreview').innerHTML = `<img src="${dataUrl}" style="width:100%;height:100%;object-fit:cover;">`;
+                    }
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearAdminAvatar(mode) {
+            if (mode === 'edit') {
+                editUAvatarData = '';
+                const name = document.getElementById('editUName').value || 'U';
+                document.getElementById('editUAvatarPreview').textContent = name.charAt(0).toUpperCase();
+                document.getElementById('editUAvatarFile').value = '';
+            }
+        }
+
+        function renderAdminUsers() {
+            const q = (document.getElementById('adminUserSearch').value || '').trim().toLowerCase();
+            const ads = adminDb.ads || [];
+            const users = (adminDb.users || []).filter(u => !q || (u.username || '').toLowerCase().includes(q) || (u.name || '').toLowerCase().includes(q));
+
+            document.getElementById('adminUsersBody').innerHTML = users.map(u => {
+                const count = ads.filter(a => (a.ownerId && String(a.ownerId) === String(u.id)) || (a.ownerUsername && u.username && a.ownerUsername.toLowerCase() === u.username.toLowerCase())).length;
+                const av = u.avatar
+                    ? `<img src="${esc(u.avatar)}" class="rounded-circle object-fit-cover me-2" style="width:32px;height:32px;">`
+                    : `<span class="badge bg-primary rounded-circle me-2" style="width:32px;height:32px;line-height:24px;">${esc((u.name || u.username || 'U').charAt(0).toUpperCase())}</span>`;
+                return `
+                    <tr>
+                        <td><div class="d-flex align-items-center">${av}<span class="fw-semibold">${esc(u.name)}</span></div></td>
+                        <td><code>@${esc(u.username)}</code></td>
+                        <td><div>${esc(u.email || '-')}</div><div class="text-secondary" style="font-size:11px;">${esc(u.phone || '')}</div></td>
+                        <td><span class="badge ${u.role === 'Admin' ? 'bg-danger' : (u.role === 'Advertiser' ? 'bg-primary' : 'bg-success')}">${esc(u.role || 'Member')}</span></td>
+                        <td>${count}</td>
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-info" onclick="openEditUserModal('${esc(u.id)}')" title="Edit User"><i class="fa-solid fa-pen"></i></button>
+                                ${u.username !== 'admin' ? `<button class="btn btn-outline-danger" onclick="deleteAdminUser('${esc(u.id)}')" title="Delete"><i class="fa-solid fa-trash"></i></button>` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="6" class="text-center text-secondary py-4">No users found.</td></tr>';
+        }
+
+        async function adminCreateUser(e) {
+            e.preventDefault();
+            const payload = {
+                username: document.getElementById('newUUsername').value.trim(),
+                name: document.getElementById('newUName').value.trim(),
+                password: document.getElementById('newUPass').value,
+                email: document.getElementById('newUEmail').value.trim().toLowerCase(),
+                phone: document.getElementById('newUPhone').value.trim(),
+                location: document.getElementById('newULocation').value.trim() || 'Colombo',
+                role: document.getElementById('newURole').value,
+                accountType: document.getElementById('newURole').value === 'Advertiser' ? 'business' : 'personal',
+                avatar: newUAvatarData || ''
+            };
+
+            if (window.location.protocol !== 'file:') {
+                const res = await fetch('/api/users', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok || !data.ok) {
+                    showAdminAlert('danger', data.error || 'Failed to create user.');
+                    return;
+                }
+                // Persist avatar if set on creation
+                if (payload.avatar && data.user && data.user.id) {
+                    await fetch('/api/users/' + encodeURIComponent(data.user.id), {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ avatar: payload.avatar })
+                    }).catch(() => {});
+                }
+            } else {
+                if ((adminDb.users || []).some(u => u.username && u.username.toLowerCase() === payload.username.toLowerCase())) {
+                    showAdminAlert('danger', 'Username already exists.');
+                    return;
+                }
+                adminDb.users.push({ id: Date.now(), ...payload, createdAt: new Date().toISOString() });
+                await persistAdminDb();
+            }
+
+            e.target.reset();
+            newUAvatarData = '';
+            document.getElementById('newUAvatarPreview').textContent = 'U';
+            await loadAdminDatabase();
+            broadcastLiveUpdate();
+            showAdminAlert('success', `User @${payload.username} created in database and synced live!`);
+        }
+
+        function openEditUserModal(userId) {
+            const u = (adminDb.users || []).find(x => String(x.id) === String(userId));
+            if (!u) return;
+            document.getElementById('editUId').value = u.id;
+            document.getElementById('editUUsername').value = u.username || '';
+            document.getElementById('editUName').value = u.name || '';
+            document.getElementById('editUEmail').value = u.email || '';
+            document.getElementById('editUPhone').value = u.phone || '';
+            document.getElementById('editULocation').value = u.location || 'Colombo';
+            document.getElementById('editURole').value = u.role || 'Member';
+            document.getElementById('editUPass').value = '';
+            editUAvatarData = u.avatar || '';
+            const prev = document.getElementById('editUAvatarPreview');
+            if (editUAvatarData) {
+                prev.innerHTML = `<img src="${esc(editUAvatarData)}" style="width:100%;height:100%;object-fit:cover;">`;
+            } else {
+                prev.textContent = (u.name || u.username || 'U').charAt(0).toUpperCase();
+            }
+            if (!editUserModalInst) editUserModalInst = new bootstrap.Modal(document.getElementById('editUserModal'));
+            editUserModalInst.show();
+        }
+
+        async function saveEditedUser(e) {
+            e.preventDefault();
+            const uid = document.getElementById('editUId').value;
+            const updates = {
+                name: document.getElementById('editUName').value.trim(),
+                email: document.getElementById('editUEmail').value.trim().toLowerCase(),
+                phone: document.getElementById('editUPhone').value.trim(),
+                location: document.getElementById('editULocation').value.trim(),
+                role: document.getElementById('editURole').value,
+                accountType: document.getElementById('editURole').value === 'Advertiser' ? 'business' : 'personal',
+                avatar: editUAvatarData
+            };
+            const newPass = document.getElementById('editUPass').value;
+            if (newPass) {
+                if (newPass.length < 4) {
+                    showAdminAlert('danger', 'Password must be at least 4 characters.');
+                    return;
+                }
+                updates.password = newPass;
+            }
+
+            if (window.location.protocol !== 'file:') {
+                await fetch('/api/users/' + encodeURIComponent(uid), {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updates)
+                });
+            } else {
+                const idx = (adminDb.users || []).findIndex(x => String(x.id) === String(uid));
+                if (idx >= 0) adminDb.users[idx] = { ...adminDb.users[idx], ...updates };
+                await persistAdminDb();
+            }
+
+            if (editUserModalInst) editUserModalInst.hide();
+            await loadAdminDatabase();
+            broadcastLiveUpdate();
+            showAdminAlert('success', 'User updated and synced live!');
+        }
+
+        async function deleteAdminUser(userId) {
+            if (!confirm('Delete this user account?')) return;
+            if (window.location.protocol !== 'file:') {
+                await fetch('/api/users/' + encodeURIComponent(userId), { method: 'DELETE' }).catch(() => {});
+            }
+            adminDb.users = (adminDb.users || []).filter(u => String(u.id) !== String(userId));
+            await persistAdminDb();
+            await loadAdminDatabase();
+            showAdminAlert('warning', 'User removed.');
+        }
+
+        function toggleAutoStatsFields() {
+            const isAuto = document.getElementById('cfgStatsAutoUpdate')?.checked !== false;
+            ['cfgStat1Num', 'cfgStat2Num', 'cfgStat3Num'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.disabled = isAuto;
+            });
+            const badge = document.getElementById('liveStatsPreviewBadge');
+            if (badge) {
+                const activeCount = (adminDb.ads || []).filter(a => !a.status || a.status === 'Approved').length;
+                const sellerSet = new Set((adminDb.users || []).filter(u => (u.role || 'Member') !== 'Admin').map(u => (u.username || u.email || u.id || '').toLowerCase()).filter(Boolean));
+                (adminDb.ads || []).forEach(a => { const s = (a.ownerUsername || a.sellerName || '').trim().toLowerCase(); if (s) sellerSet.add(s); });
+                const catCount = (adminDb.categories || []).length;
+                badge.textContent = isAuto
+                    ? `Live: ${activeCount} Ads • ${sellerSet.size} Sellers • ${catCount} Categories`
+                    : 'Manual Static Override';
+            }
+        }
+
+        // ============ SITE CUSTOMIZER ============
+        function fillSiteCustomizerForm() {
+            const c = adminDb.siteCustomConfig || {};
+            document.getElementById('cfgPrimary').value = c.primaryColor || '#FA7B17';
+            document.getElementById('cfgAccent').value = c.accentColor || '#1E4BB8';
+            document.getElementById('cfgHighlightColor').value = c.heroHighlightColor || '#fb923c';
+            document.getElementById('cfgFooterBg').value = c.footerBgColor || '#0f172a';
+            document.getElementById('cfgHeroGradStart').value = c.heroGradStart || '#0f172a';
+            document.getElementById('cfgHeroGradMid').value = c.heroGradMid || '#1e3a8a';
+            document.getElementById('cfgHeroGradEnd').value = c.heroGradEnd || c.primaryColor || '#fa7b17';
+            const navBgEl = document.getElementById('cfgNavBg');
+            navBgEl.value = c.navBgColor || '#ffffff';
+            navBgEl.dataset.cleared = c.navBgColor ? '0' : '1';
+
+            document.getElementById('cfgSiteName').value = c.siteName || 'go PAGEZ';
+            document.getElementById('cfgLogoUrl').value = c.logoUrl || 'images/logo.png';
+            document.getElementById('cfgLogoHeight').value = c.logoHeight || 40;
+            document.getElementById('cfgHeroBgType').value = c.heroBgType || 'gradient';
+            document.getElementById('cfgHeroBgImage').value = c.heroBgImage || '';
+            document.getElementById('cfgHeroBadge').value = c.heroBadgeText || "Sri Lanka's #1 Online Marketplace";
+            document.getElementById('cfgHeroHeadline').value = c.heroHeadline || 'Buy, Sell & Find Anything';
+            document.getElementById('cfgHeroHighlight').value = c.heroHighlight || 'Near You';
+            document.getElementById('cfgHeroSubtitle').value = c.heroSubtitle || '';
+            document.getElementById('cfgSearchPlaceholder').value = c.searchPlaceholder || 'What are you looking for?';
+            document.getElementById('cfgSearchLocPlaceholder').value = c.searchLocationPlaceholder || 'City or District...';
+            document.getElementById('cfgSearchBtnText').value = c.searchBtnText || 'Search';
+
+            document.getElementById('cfgStat1Num').value = c.stat1Num || '120K+';
+            document.getElementById('cfgStat1Lbl').value = c.stat1Lbl || 'Active Listings';
+            document.getElementById('cfgStat2Num').value = c.stat2Num || '45K+';
+            document.getElementById('cfgStat2Lbl').value = c.stat2Lbl || 'Happy Sellers';
+            document.getElementById('cfgStat3Num').value = c.stat3Num || '9';
+            document.getElementById('cfgStat3Lbl').value = c.stat3Lbl || 'Categories';
+            document.getElementById('cfgStat4Num').value = c.stat4Num || '100%';
+            document.getElementById('cfgStat4Lbl').value = c.stat4Lbl || 'Free to Post';
+            const autoStatsEl = document.getElementById('cfgStatsAutoUpdate');
+            if (autoStatsEl) {
+                autoStatsEl.checked = c.statsAutoUpdate !== false;
+                toggleAutoStatsFields();
+            }
+
+            document.getElementById('cfgEnableAnnounce').checked = !!c.enableAnnouncement;
+            document.getElementById('cfgAnnounceText').value = c.announcementText || '';
+
+            document.getElementById('cfgFooterAbout').value = c.footerAbout || "Sri Lanka's premier online classifieds marketplace. Buy, sell, or rent vehicles, property, mobiles, electronics & more with go PAGEZ.";
+            document.getElementById('cfgFooterContactHeading').value = c.footerContactHeading || 'Contact & Support';
+            document.getElementById('cfgPhone').value = c.contactPhone || '+94 77 123 4567';
+            document.getElementById('cfgWhatsapp').value = c.contactWhatsapp || '+94 77 123 4567';
+            document.getElementById('cfgEmail').value = c.contactEmail || 'support@gopagez.lk';
+            document.getElementById('cfgAddress').value = c.contactAddress || '124 Galle Road, Colombo 03, Sri Lanka';
+            document.getElementById('cfgWorkingHours').value = c.workingHours || 'Mon - Sat: 8:30 AM - 6:00 PM';
+            document.getElementById('cfgFooterCopyright').value = c.footerCopyright || '© 2026 go PAGEZ. All rights reserved.';
+            document.getElementById('cfgSocialFb').value = c.socialFb || '#';
+            document.getElementById('cfgSocialInsta').value = c.socialInsta || '#';
+            document.getElementById('cfgSocialYt').value = c.socialYt || '#';
+            document.getElementById('cfgSocialTw').value = c.socialTwitter || '#';
+
+            document.getElementById('cfgFloatingWa').checked = c.enableFloatingWa !== false;
+            document.getElementById('cfgMaintenance').checked = !!c.maintenanceMode;
+            document.getElementById('cfgSmtpHost').value = c.smtpHost || '';
+            document.getElementById('cfgSmtpPort').value = c.smtpPort || 587;
+            document.getElementById('cfgSmtpUser').value = c.smtpUser || '';
+            document.getElementById('cfgSmtpPass').value = c.smtpPass || '';
+            document.getElementById('cfgSmtpFrom').value = c.smtpFrom || '';
+            document.getElementById('cfgSmtpSsl').checked = c.smtpEnableSsl !== false;
+        }
+
+        async function saveSiteConfigAdmin(e) {
+            e.preventDefault();
+            const navBgEl = document.getElementById('cfgNavBg');
+            adminDb.siteCustomConfig = {
+                ...(adminDb.siteCustomConfig || {}),
+                primaryColor: document.getElementById('cfgPrimary').value,
+                accentColor: document.getElementById('cfgAccent').value,
+                heroHighlightColor: document.getElementById('cfgHighlightColor').value,
+                footerBgColor: document.getElementById('cfgFooterBg').value,
+                heroGradStart: document.getElementById('cfgHeroGradStart').value,
+                heroGradMid: document.getElementById('cfgHeroGradMid').value,
+                heroGradEnd: document.getElementById('cfgHeroGradEnd').value,
+                navBgColor: navBgEl.dataset.cleared === '1' ? '' : navBgEl.value,
+                siteName: document.getElementById('cfgSiteName').value.trim(),
+                logoUrl: document.getElementById('cfgLogoUrl').value.trim() || 'images/logo.png',
+                logoHeight: Number(document.getElementById('cfgLogoHeight').value || 40),
+                heroBgType: document.getElementById('cfgHeroBgType').value,
+                heroBgImage: document.getElementById('cfgHeroBgImage').value.trim(),
+                heroBadgeText: document.getElementById('cfgHeroBadge').value.trim(),
+                heroHeadline: document.getElementById('cfgHeroHeadline').value.trim(),
+                heroHighlight: document.getElementById('cfgHeroHighlight').value.trim(),
+                heroSubtitle: document.getElementById('cfgHeroSubtitle').value.trim(),
+                searchPlaceholder: document.getElementById('cfgSearchPlaceholder').value.trim(),
+                searchLocationPlaceholder: document.getElementById('cfgSearchLocPlaceholder').value.trim(),
+                searchBtnText: document.getElementById('cfgSearchBtnText').value.trim(),
+                stat1Num: document.getElementById('cfgStat1Num').value.trim(),
+                stat1Lbl: document.getElementById('cfgStat1Lbl').value.trim(),
+                stat2Num: document.getElementById('cfgStat2Num').value.trim(),
+                stat2Lbl: document.getElementById('cfgStat2Lbl').value.trim(),
+                stat3Num: document.getElementById('cfgStat3Num').value.trim(),
+                stat3Lbl: document.getElementById('cfgStat3Lbl').value.trim(),
+                stat4Num: document.getElementById('cfgStat4Num').value.trim(),
+                stat4Lbl: document.getElementById('cfgStat4Lbl').value.trim(),
+                statsAutoUpdate: document.getElementById('cfgStatsAutoUpdate')?.checked !== false,
+                enableAnnouncement: document.getElementById('cfgEnableAnnounce').checked,
+                announcementText: document.getElementById('cfgAnnounceText').value.trim(),
+                footerAbout: document.getElementById('cfgFooterAbout').value.trim(),
+                footerContactHeading: document.getElementById('cfgFooterContactHeading').value.trim(),
+                contactPhone: document.getElementById('cfgPhone').value.trim(),
+                contactWhatsapp: document.getElementById('cfgWhatsapp').value.trim(),
+                contactEmail: document.getElementById('cfgEmail').value.trim(),
+                contactAddress: document.getElementById('cfgAddress').value.trim(),
+                workingHours: document.getElementById('cfgWorkingHours').value.trim(),
+                footerCopyright: document.getElementById('cfgFooterCopyright').value.trim(),
+                socialFb: document.getElementById('cfgSocialFb').value.trim(),
+                socialInsta: document.getElementById('cfgSocialInsta').value.trim(),
+                socialYt: document.getElementById('cfgSocialYt').value.trim(),
+                socialTwitter: document.getElementById('cfgSocialTw').value.trim(),
+                enableFloatingWa: document.getElementById('cfgFloatingWa').checked,
+                maintenanceMode: document.getElementById('cfgMaintenance').checked,
+                smtpHost: document.getElementById('cfgSmtpHost').value.trim(),
+                smtpPort: Number(document.getElementById('cfgSmtpPort').value || 587),
+                smtpUser: document.getElementById('cfgSmtpUser').value.trim(),
+                smtpPass: document.getElementById('cfgSmtpPass').value,
+                smtpFrom: document.getElementById('cfgSmtpFrom').value.trim(),
+                smtpEnableSsl: document.getElementById('cfgSmtpSsl').checked
+            };
+            await persistAdminDb();
+            fillSiteCustomizerForm();
+            showAdminAlert('success', 'All colors, header/hero, footer, and site settings published live!');
+        }
+
+        function exportFullBackup() {
+            const blob = new Blob([JSON.stringify(adminDb, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'gopagez_db_backup.json';
+            a.click();
+        }
+
+        function showAdminAlert(type, msg) {
+            const area = document.getElementById('adminAlertArea');
+            area.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show small py-2 rounded-3">${msg}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>`;
+        }
+    </script>
+</body>
+</html>

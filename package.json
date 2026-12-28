@@ -1,0 +1,24 @@
+{
+  "name": "gopagez-classifieds",
+  "version": "2.0.0",
+  "description": "go PAGEZ (goadz) - Enterprise Classifieds Marketplace for Sri Lanka",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "powershell -ExecutionPolicy Bypass -File server.ps1"
+  },
+  "keywords": [
+    "classifieds",
+    "sri-lanka",
+    "marketplace",
+    "vehicles",
+    "property",
+    "electronics"
+  ],
+  "author": "rashmika2006rm",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

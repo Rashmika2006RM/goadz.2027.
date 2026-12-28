@@ -1,0 +1,337 @@
+﻿{
+    "users":  [
+                  {
+                      "id":  1,
+                      "name":  "Admin",
+                      "username":  "admin",
+                      "email":  "admin@gopagez.lk",
+                      "password":  "12345",
+                      "phone":  "0771234567",
+                      "role":  "Admin",
+                      "accountType":  "business",
+                      "companyName":  "go PAGEZ Admin Office",
+                      "location":  "Colombo",
+                      "createdAt":  "2026-12-28T20:16:51.1929861+05:30"
+                  },
+                  {
+                      "id":  2,
+                      "name":  "Kasun Perera",
+                      "username":  "kasun",
+                      "email":  "seller@gopagez.lk",
+                      "password":  "123456",
+                      "phone":  "0777654321",
+                      "role":  "Advertiser",
+                      "accountType":  "business",
+                      "companyName":  "Premier Auto Trading",
+                      "location":  "Colombo",
+                      "createdAt":  "2026-12-28T20:16:51.1960104+05:30",
+                      "avatar":  ""
+                  },
+                  {
+                      "id":  3,
+                      "name":  "John Doe",
+                      "username":  "johndoe",
+                      "email":  "john@example.com",
+                      "password":  "123456",
+                      "phone":  "0711122334",
+                      "role":  "Member",
+                      "accountType":  "personal",
+                      "companyName":  "",
+                      "location":  "Kandy",
+                      "createdAt":  "2026-12-28T20:16:51.1960104+05:30"
+                  }
+              ],
+    "ads":  [
+                {
+                    "id":  "ad_101",
+                    "adNumber":  "AD-1001",
+                    "title":  "Toyota Prius 2018 Safety Sense",
+                    "category":  "Cars \u0026 Vehicles",
+                    "categoryKey":  "cars",
+                    "subcategory":  "Cars",
+                    "price":  "Rs. 8,500,000",
+                    "condition":  "Used",
+                    "contact":  "0771234567",
+                    "sellerName":  "Kasun Perera",
+                    "sellerPhone":  "0771234567",
+                    "sellerEmail":  "seller@gopagez.lk",
+                    "sellerWhatsapp":  "0771234567",
+                    "ownerId":  2,
+                    "ownerUsername":  "kasun",
+                    "description":  "Excellent condition Prius 2018 Safety Sense, low mileage, single owner.",
+                    "image":  "https://images.unsplash.com/photo-1619682817481-e994891cd1f5?auto=format\u0026fit=crop\u0026w=600\u0026q=80",
+                    "images":  [
+                                   "https://images.unsplash.com/photo-1619682817481-e994891cd1f5?auto=format\u0026fit=crop\u0026w=600\u0026q=80"
+                               ],
+                    "status":  "Approved",
+                    "district":  "Colombo",
+                    "city":  "Colombo 03",
+                    "location":  "Colombo 03, Colombo",
+                    "postedTime":  "2 hours ago",
+                    "featured":  true,
+                    "package":  "featured",
+                    "views":  0,
+                    "updatedAt":  "2026-12-28T21:38:25.8408353+05:30"
+                },
+                {
+                    "id":  "ad_102",
+                    "adNumber":  "AD-1002",
+                    "title":  "iPhone 15 Pro Max 256GB Natural Titanium",
+                    "category":  "Mobile Phones",
+                    "categoryKey":  "mobile",
+                    "subcategory":  "Mobile Phones",
+                    "price":  "Rs. 345,000",
+                    "condition":  "Brand New",
+                    "contact":  "0777654321",
+                    "sellerName":  "Kasun Perera",
+                    "sellerPhone":  "0777654321",
+                    "sellerEmail":  "seller@gopagez.lk",
+                    "sellerWhatsapp":  "0777654321",
+                    "ownerId":  2,
+                    "ownerUsername":  "kasun",
+                    "description":  "Brand new condition, full set with box, original apple care warranty remaining.",
+                    "image":  "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format\u0026fit=crop\u0026w=600\u0026q=80",
+                    "images":  [
+                                   "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format\u0026fit=crop\u0026w=600\u0026q=80"
+                               ],
+                    "status":  "Approved",
+                    "district":  "Kandy",
+                    "city":  "Peradeniya",
+                    "location":  "Peradeniya, Kandy",
+                    "postedTime":  "5 hours ago",
+                    "featured":  true,
+                    "package":  "featured",
+                    "views":  0
+                },
+                {
+                    "id":  "ad_103",
+                    "adNumber":  "AD-1003",
+                    "title":  "Luxury 3BR Apartment in Rajagiriya",
+                    "category":  "Property",
+                    "categoryKey":  "property",
+                    "subcategory":  "Apartments For Sale",
+                    "price":  "Rs. 42,000,000",
+                    "condition":  "Brand New",
+                    "contact":  "0711122334",
+                    "sellerName":  "John Doe",
+                    "sellerPhone":  "0711122334",
+                    "sellerEmail":  "john@example.com",
+                    "sellerWhatsapp":  "0711122334",
+                    "ownerId":  3,
+                    "ownerUsername":  "johndoe",
+                    "description":  "Fully furnished luxury apartment, 3 bedrooms, swimming pool, gym access, 24/7 security.",
+                    "image":  "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format\u0026fit=crop\u0026w=600\u0026q=80",
+                    "images":  [
+                                   "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format\u0026fit=crop\u0026w=600\u0026q=80"
+                               ],
+                    "status":  "Approved",
+                    "district":  "Colombo",
+                    "city":  "Rajagiriya",
+                    "location":  "Rajagiriya, Colombo",
+                    "postedTime":  "1 day ago",
+                    "featured":  true,
+                    "package":  "featured",
+                    "views":  0
+                },
+                {
+                    "id":  "ad_104",
+                    "adNumber":  "AD-1004",
+                    "title":  "MacBook Air M2 8GB / 256GB Space Gray",
+                    "category":  "Electronics",
+                    "categoryKey":  "electronics",
+                    "subcategory":  "Laptops \u0026 Computers",
+                    "price":  "Rs. 280,000",
+                    "condition":  "Used",
+                    "contact":  "0755556666",
+                    "sellerName":  "John Doe",
+                    "sellerPhone":  "0755556666",
+                    "sellerEmail":  "john@example.com",
+                    "sellerWhatsapp":  "0755556666",
+                    "ownerId":  3,
+                    "ownerUsername":  "johndoe",
+                    "description":  "Space gray MacBook Air with Apple M2 chip. Barely used, battery health 100%.",
+                    "image":  "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format\u0026fit=crop\u0026w=600\u0026q=80",
+                    "images":  [
+                                   "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format\u0026fit=crop\u0026w=600\u0026q=80"
+                               ],
+                    "status":  "Approved",
+                    "district":  "Gampaha",
+                    "city":  "Negombo",
+                    "location":  "Negombo, Gampaha",
+                    "postedTime":  "1 day ago",
+                    "featured":  true,
+                    "package":  "featured",
+                    "views":  0
+                }
+            ],
+    "categories":  [
+                       {
+                           "key":  "cars",
+                           "name":  "Cars \u0026 Vehicles",
+                           "icon":  "fa-solid fa-car",
+                           "color":  "#2563eb",
+                           "subcategories":  [
+                                                 "Cars",
+                                                 "Motorbikes \u0026 Scooters",
+                                                 "Vans \u0026 Three-Wheelers",
+                                                 "Busses \u0026 Heavy Vehicles",
+                                                 "Auto Parts \u0026 Accessories",
+                                                 "Boats \u0026 Watercraft"
+                                             ]
+                       },
+                       {
+                           "key":  "property",
+                           "name":  "Property",
+                           "icon":  "fa-solid fa-house",
+                           "color":  "#16a34a",
+                           "subcategories":  [
+                                                 "Land For Sale",
+                                                 "Houses For Sale",
+                                                 "Apartments For Sale",
+                                                 "Houses For Rent",
+                                                 "Commercial Property",
+                                                 "Short Term \u0026 Holiday Lets"
+                                             ]
+                       },
+                       {
+                           "key":  "electronics",
+                           "name":  "Electronics",
+                           "icon":  "fa-solid fa-laptop",
+                           "color":  "#0284c7",
+                           "subcategories":  [
+                                                 "Laptops \u0026 Computers",
+                                                 "TVs, Audio \u0026 Video",
+                                                 "Cameras \u0026 Camcorders",
+                                                 "Home \u0026 Kitchen Appliances",
+                                                 "Video Games \u0026 Consoles",
+                                                 "Computer Accessories"
+                                             ]
+                       },
+                       {
+                           "key":  "mobile",
+                           "name":  "Mobile Phones",
+                           "icon":  "fa-solid fa-mobile-screen-button",
+                           "color":  "#d97706",
+                           "subcategories":  [
+                                                 "Mobile Phones",
+                                                 "Tablets",
+                                                 "Smartwatches \u0026 Fitness Trackers",
+                                                 "Mobile Accessories",
+                                                 "VIP Phone Numbers \u0026 SIMs"
+                                             ]
+                       },
+                       {
+                           "key":  "jobs",
+                           "name":  "Jobs",
+                           "icon":  "fa-solid fa-briefcase",
+                           "color":  "#dc2626",
+                           "subcategories":  [
+                                                 "IT \u0026 Software Development",
+                                                 "Sales \u0026 Telemarketing",
+                                                 "Driver \u0026 Transport",
+                                                 "Accounting \u0026 Finance",
+                                                 "Hotel \u0026 Tourism",
+                                                 "Cleaning \u0026 Domestic Work"
+                                             ]
+                       },
+                       {
+                           "key":  "fashion",
+                           "name":  "Fashion",
+                           "icon":  "fa-solid fa-shirt",
+                           "color":  "#64748b",
+                           "subcategories":  [
+                                                 "Clothing \u0026 Apparel",
+                                                 "Shoes \u0026 Footwear",
+                                                 "Watches \u0026 Accessories",
+                                                 "Jewelry \u0026 Cosmetics",
+                                                 "Bags \u0026 Luggage"
+                                             ]
+                       },
+                       {
+                           "key":  "pets",
+                           "name":  "Pets",
+                           "icon":  "fa-solid fa-paw",
+                           "color":  "#059669",
+                           "subcategories":  [
+                                                 "Dogs \u0026 Puppies",
+                                                 "Cats \u0026 Kittens",
+                                                 "Birds",
+                                                 "Fish \u0026 Aquariums",
+                                                 "Pet Food \u0026 Accessories"
+                                             ]
+                       },
+                       {
+                           "key":  "services",
+                           "name":  "Services",
+                           "icon":  "fa-solid fa-screwdriver-wrench",
+                           "color":  "#7c3aed",
+                           "subcategories":  [
+                                                 "Home Services",
+                                                 "Domestic Help",
+                                                 "Vehicle Services",
+                                                 "Education \u0026 Classes",
+                                                 "Event Services",
+                                                 "Financial Services"
+                                             ]
+                       },
+                       {
+                           "key":  "home",
+                           "name":  "Home \u0026 Living",
+                           "icon":  "fa-solid fa-couch",
+                           "color":  "#ea580c",
+                           "subcategories":  [
+                                                 "Furniture",
+                                                 "Kitchen \u0026 Dining",
+                                                 "Home Decor",
+                                                 "Garden \u0026 Outdoor",
+                                                 "Lighting"
+                                             ]
+                       }
+                   ],
+    "siteCustomConfig":  {
+                             "siteName":  "go PAGEZ",
+                             "siteTagline":  "Sri Lanka\u0027s #1 Classifieds Marketplace",
+                             "primaryColor":  "#FA7B17",
+                             "accentColor":  "#1E4BB8",
+                             "logoUrl":  "images/logo.png",
+                             "logoHeight":  38,
+                             "heroBadgeText":  "Sri Lanka\u0027s #1 Online Marketplace",
+                             "heroHeadline":  "Buy, Sell \u0026 Find Anything",
+                             "heroHighlight":  "Near You",
+                             "heroSubtitle":  "Discover thousands of verified listings in vehicles, property, electronics and more on go PAGEZ.",
+                             "maintenanceMode":  false,
+                             "adApprovalPolicy":  "auto",
+                             "statsAutoUpdate":  true,
+                             "smtpHost":  "",
+                             "smtpPort":  587,
+                             "smtpUser":  "",
+                             "smtpPass":  "",
+                             "smtpFrom":  "noreply@gopagez.lk",
+                             "smtpEnableSsl":  true
+                         },
+    "nextAdNumber":  1005,
+    "locations":  [
+                      { "district": "Colombo", "cities": ["Colombo 01", "Colombo 03", "Nugegoda", "Dehiwala", "Maharagama", "Rajagiriya", "Battaramulla", "Kotte", "Moratuwa", "Mount Lavinia"] },
+                      { "district": "Gampaha", "cities": ["Gampaha", "Negombo", "Kadawatha", "Kelaniya", "Wattala", "Ja-Ela", "Minuwangoda"] },
+                      { "district": "Kandy", "cities": ["Kandy", "Peradeniya", "Katugastota", "Gampola", "Kundasale"] },
+                      { "district": "Galle", "cities": ["Galle", "Hikkaduwa", "Ambalangoda", "Unawatuna", "Elpitiya"] },
+                      { "district": "Kurunegala", "cities": ["Kurunegala", "Kuliyapitiya", "Narammala", "Pannala", "Wariyapola"] },
+                      { "district": "Kalutara", "cities": ["Kalutara", "Panadura", "Horana", "Beruwala", "Aluthgama"] },
+                      { "district": "Matara", "cities": ["Matara", "Weligama", "Akuressa", "Dikwella"] },
+                      { "district": "Anuradhapura", "cities": ["Anuradhapura", "Kekirawa", "Thambuttegama"] },
+                      { "district": "Jaffna", "cities": ["Jaffna", "Chavakachcheri", "Nallur", "Point Pedro"] },
+                      { "district": "Ratnapura", "cities": ["Ratnapura", "Embilipitiya", "Balangoda", "Pelmadulla"] }
+                  ],
+    "passwordResets":  [
+
+                       ],
+    "banners":  [
+
+                ],
+    "bookings":  [
+
+                 ],
+    "reports":  [
+
+                ]
+}

@@ -1,0 +1,1198 @@
+/* ======================================================
+   go PAGEZ - Official Brand Stylesheet & Color Theme
+   Primary: #FA7B17 (Vibrant Orange)
+   Secondary: #1E4BB8 (Royal Blue)
+   Dark: #0F172A (Navy Slate)
+   ====================================================== */
+
+:root {
+    --brand: #FA7B17;
+    --brand-primary: #FA7B17;
+    --brand-hover: #E0680A;
+    --brand-blue: #1E4BB8;
+    --brand-blue-hover: #153A94;
+    --brand-dark: #0F172A;
+    --brand-light: #FFF7ED;
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+    /* Bootstrap 5 variable overrides */
+    --bs-primary: #FA7B17;
+    --bs-primary-rgb: 250, 123, 23;
+    --bs-link-color: #FA7B17;
+    --bs-link-hover-color: #E0680A;
+}
+
+/* ======================================================
+   LIGHT THEME VARIABLES & OVERRIDES
+   ====================================================== */
+[data-bs-theme="light"], :root {
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-navbar: #ffffff;
+    --border-color: #e2e8f0;
+    --text-heading: #0f172a;
+    --text-body: #334155;
+    --text-muted: #64748b;
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* ======================================================
+   DARK THEME VARIABLES & OVERRIDES
+   ====================================================== */
+[data-bs-theme="dark"] {
+    --bg-main: #0b1120;
+    --bg-card: #1e293b;
+    --bg-navbar: #0f172a;
+    --border-color: #334155;
+    --text-heading: #f8fafc;
+    --text-body: #cbd5e1;
+    --text-muted: #94a3b8;
+    --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+[data-bs-theme="dark"] body {
+    background-color: var(--bg-main) !important;
+    color: var(--text-body) !important;
+}
+
+[data-bs-theme="dark"] .bg-light,
+[data-bs-theme="dark"] .bg-body-tertiary {
+    background-color: var(--bg-main) !important;
+}
+
+[data-bs-theme="dark"] .bg-white,
+[data-bs-theme="dark"] .card {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-body) !important;
+}
+
+[data-bs-theme="dark"] .navbar-light,
+[data-bs-theme="dark"] .navbar.bg-white {
+    background-color: var(--bg-navbar) !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-bs-theme="dark"] .nav-link,
+[data-bs-theme="dark"] .navbar-brand,
+[data-bs-theme="dark"] .text-dark {
+    color: var(--text-heading) !important;
+}
+
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select {
+    background-color: #111827 !important;
+    border-color: var(--border-color) !important;
+    color: #f8fafc !important;
+}
+
+[data-bs-theme="dark"] .form-control::placeholder {
+    color: #64748b !important;
+}
+
+[data-bs-theme="dark"] .border,
+[data-bs-theme="dark"] .border-bottom,
+[data-bs-theme="dark"] .border-top {
+    border-color: var(--border-color) !important;
+}
+
+[data-bs-theme="dark"] .list-group-item {
+    background-color: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-body) !important;
+}
+
+body {
+    font-family: var(--font);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Primary Button & Outline Overrides */
+.btn-primary {
+    background-color: var(--brand) !important;
+    border-color: var(--brand) !important;
+    color: #ffffff !important;
+}
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background-color: var(--brand-hover) !important;
+    border-color: var(--brand-hover) !important;
+    color: #ffffff !important;
+}
+
+.btn-outline-primary {
+    color: var(--brand) !important;
+    border-color: var(--brand) !important;
+}
+.btn-outline-primary:hover, .btn-outline-primary:focus, .btn-outline-primary:active {
+    background-color: var(--brand) !important;
+    border-color: var(--brand) !important;
+    color: #ffffff !important;
+}
+
+.btn-blue {
+    background-color: var(--brand-blue) !important;
+    border-color: var(--brand-blue) !important;
+    color: #ffffff !important;
+}
+.btn-blue:hover {
+    background-color: var(--brand-blue-hover) !important;
+    border-color: var(--brand-blue-hover) !important;
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+    border: none;
+    background: transparent;
+    color: inherit;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.theme-toggle-btn:hover {
+    background-color: rgba(250, 123, 23, 0.12);
+    color: var(--brand) !important;
+    transform: rotate(15deg) scale(1.08);
+}
+
+/* Brand Text & Background Utilities */
+.text-primary {
+    color: var(--brand) !important;
+}
+.text-brand-blue {
+    color: var(--brand-blue) !important;
+}
+.bg-primary {
+    background-color: var(--brand) !important;
+}
+.bg-primary-subtle {
+    background-color: rgba(250, 123, 23, 0.12) !important;
+    color: var(--brand) !important;
+}
+
+/* Price Tags & Accents */
+.price-tag {
+    color: var(--brand) !important;
+    font-weight: 700;
+}
+.badge-featured {
+    background: linear-gradient(135deg, #FA7B17, #F59E0B) !important;
+    color: #ffffff !important;
+}
+.badge-sponsored {
+    background: linear-gradient(135deg, #1E4BB8, #2563EB) !important;
+    color: #ffffff !important;
+}
+
+/* Logo Image Styling */
+.site-logo-img {
+    height: 42px;
+    width: auto;
+    object-fit: contain;
+    display: inline-block;
+    vertical-align: middle;
+}
+.footer-logo-img {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+/* ======================================================
+   AD BANNER COMPONENT (Clean & Neutral Styling)
+   ====================================================== */
+.ad-banner {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #ffffff;
+    padding: 2.2rem 3rem;
+    background: #0f172a;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    margin: 1.5rem 0;
+}
+
+.ad-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.72) 55%, rgba(15, 23, 42, 0.3) 100%);
+    z-index: 1;
+}
+
+.ad-banner.uploaded-banner {
+    padding: 0 !important;
+    background: none !important;
+    animation: none !important;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.ad-banner.uploaded-banner::before {
+    display: none !important;
+}
+
+.ad-banner.uploaded-banner img.banner-fill {
+    width: 100%;
+    height: auto;
+    min-height: 140px;
+    max-height: 320px;
+    object-fit: cover;
+    display: block;
+    border-radius: 18px;
+}
+
+.ad-banner-tag {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: #ffffff;
+    z-index: 5;
+}
+
+.uploaded-banner .ad-banner-tag {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.ad-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    z-index: 1;
+}
+
+.ad-content {
+    position: relative;
+    z-index: 2;
+}
+
+.ad-cta {
+    position: relative;
+    z-index: 2;
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
+}
+
+.ad-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    color: var(--brand);
+}
+
+/* ======================================================
+   AUTH & USER PORTAL STYLES (Login & Register)
+   ====================================================== */
+.auth-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+[data-bs-theme="dark"] .auth-card {
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+}
+
+.auth-benefit-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.password-toggle-btn {
+    border-left: none !important;
+    background-color: var(--bg-main) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-muted) !important;
+    cursor: pointer;
+}
+
+.password-strength-bar {
+    height: 6px;
+    border-radius: 6px;
+    background: #e2e8f0;
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+[data-bs-theme="dark"] .password-strength-bar {
+    background: #334155;
+}
+
+.password-strength-progress {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.demo-chip {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px dashed var(--border-color);
+    background-color: var(--bg-main);
+    color: var(--text-body);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.demo-chip:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+    background-color: rgba(250, 123, 23, 0.08);
+    transform: translateY(-1px);
+}
+
+.user-nav-dropdown .dropdown-toggle::after {
+    margin-left: 6px;
+}
+
+.user-avatar-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand), #fb923c);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+/* ======================================================
+   GOOGLE & FACEBOOK OAUTH DIALOG & BUTTON STYLES
+   ====================================================== */
+.btn-google {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-heading) !important;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.btn-google:hover {
+    background-color: var(--bg-main) !important;
+    border-color: #cbd5e1 !important;
+    color: var(--text-heading) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.btn-facebook {
+    background-color: #1877f2 !important;
+    border: 1px solid #1877f2 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.btn-facebook:hover {
+    background-color: #166fe5 !important;
+    border-color: #166fe5 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(24, 119, 242, 0.25);
+}
+
+.oauth-modal-content {
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    overflow: hidden;
+}
+
+.oauth-account-item {
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.oauth-account-item:hover {
+    background-color: var(--bg-main);
+    border-color: var(--border-color);
+    transform: translateX(4px);
+}
+
+.oauth-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.google-onetap-box {
+    position: fixed;
+    top: 80px;
+    right: 24px;
+    z-index: 1050;
+    width: 330px;
+    border-radius: 16px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+    animation: slideInRight 0.4s ease;
+}
+@keyframes slideInRight {
+    from { transform: translateX(50px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* ======================================================
+   LIQUID GLASS (GLASSMORPHISM 2.0) UI DESIGN SYSTEM
+   ====================================================== */
+
+:root {
+    --liquid-glass-bg: rgba(255, 255, 255, 0.72);
+    --liquid-glass-border: rgba(255, 255, 255, 0.48);
+    --liquid-glass-highlight: rgba(255, 255, 255, 0.85);
+    --liquid-glass-shadow: 0 18px 45px rgba(0, 0, 0, 0.07);
+    --liquid-glass-blur: 20px;
+    --liquid-glass-radius: 22px;
+}
+
+[data-bs-theme="dark"] {
+    --liquid-glass-bg: rgba(15, 23, 42, 0.72);
+    --liquid-glass-border: rgba(255, 255, 255, 0.14);
+    --liquid-glass-highlight: rgba(255, 255, 255, 0.22);
+    --liquid-glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* Core Liquid Glass Class */
+.liquid-glass,
+.glass-card,
+.liquid-card {
+    background: var(--liquid-glass-bg) !important;
+    backdrop-filter: blur(var(--liquid-glass-blur)) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(var(--liquid-glass-blur)) saturate(190%) !important;
+    border: 1px solid var(--liquid-glass-border) !important;
+    box-shadow: var(--liquid-glass-shadow), inset 0 1px 1px 0 var(--liquid-glass-highlight) !important;
+    border-radius: var(--liquid-glass-radius);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+}
+
+.liquid-glass:hover,
+.glass-card:hover,
+.liquid-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 24px 55px rgba(250, 123, 23, 0.12), inset 0 1px 1.5px 0 var(--liquid-glass-highlight) !important;
+    border-color: rgba(250, 123, 23, 0.4) !important;
+}
+
+/* Specular Liquid Sheen Animation on Hover */
+.liquid-sheen,
+.liquid-glass,
+.glass-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.liquid-sheen::after,
+.liquid-glass::after,
+.glass-card::after {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -60%;
+    width: 220%;
+    height: 220%;
+    background: linear-gradient(
+        55deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.28) 50%,
+        transparent 65%
+    );
+    transform: rotate(25deg) translateY(-120%);
+    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.liquid-sheen:hover::after,
+.liquid-glass:hover::after,
+.glass-card:hover::after {
+    transform: rotate(25deg) translateY(120%);
+}
+
+/* Fluid Animated Background Orbs for Liquid Glass Backdrops */
+.liquid-mesh-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.liquid-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(75px);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.55;
+    mix-blend-mode: screen;
+}
+
+.liquid-orb-orange {
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(250, 123, 23, 0.85) 0%, rgba(251, 146, 60, 0.3) 70%, transparent 100%);
+    top: -60px;
+    right: 5%;
+    animation: floatOrbOrange 14s infinite alternate ease-in-out;
+}
+
+.liquid-orb-blue {
+    width: 440px;
+    height: 440px;
+    background: radial-gradient(circle, rgba(30, 75, 184, 0.85) 0%, rgba(59, 130, 246, 0.35) 70%, transparent 100%);
+    bottom: -100px;
+    left: 8%;
+    animation: floatOrbBlue 18s infinite alternate-reverse ease-in-out;
+}
+
+.liquid-orb-purple {
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(147, 51, 234, 0.75) 0%, rgba(192, 132, 252, 0.25) 70%, transparent 100%);
+    top: 30%;
+    left: 45%;
+    animation: floatOrbPurple 16s infinite alternate ease-in-out;
+}
+
+@keyframes floatOrbOrange {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(40px, 30px) scale(1.12); }
+    100% { transform: translate(-30px, -20px) scale(0.95); }
+}
+
+@keyframes floatOrbBlue {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(-35px, -45px) scale(1.15); }
+    100% { transform: translate(30px, 20px) scale(0.9); }
+}
+
+@keyframes floatOrbPurple {
+    0%   { transform: translate(0, 0) scale(0.9); }
+    50%  { transform: translate(25px, -30px) scale(1.18); }
+    100% { transform: translate(-20px, 35px) scale(1); }
+}
+
+/* Liquid Glass Navbar */
+.navbar {
+    background: var(--liquid-glass-bg) !important;
+    backdrop-filter: blur(24px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(200%) !important;
+    border-bottom: 1px solid var(--liquid-glass-border) !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04), inset 0 -1px 1px 0 var(--liquid-glass-highlight) !important;
+    transition: background 0.3s, backdrop-filter 0.3s;
+}
+
+/* Liquid Glass Search Card in Hero */
+.search-card {
+    background: var(--liquid-glass-bg) !important;
+    backdrop-filter: blur(28px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+    border: 1px solid var(--liquid-glass-border) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 25px 65px rgba(15, 23, 42, 0.16), inset 0 1px 2px 0 var(--liquid-glass-highlight) !important;
+    position: relative;
+    z-index: 25;
+}
+
+.search-card .form-control,
+.search-card .form-select {
+    background: transparent !important;
+}
+
+/* Liquid Glass Hero Badge */
+.hero-badge,
+.liquid-badge {
+    background: rgba(255, 255, 255, 0.16) !important;
+    backdrop-filter: blur(14px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+    border-radius: 50px !important;
+    padding: 7px 18px !important;
+    transition: all 0.25s ease;
+}
+
+.hero-badge:hover,
+.liquid-badge:hover {
+    background: rgba(255, 255, 255, 0.24) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(250, 123, 23, 0.2), inset 0 1px 1.5px rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Liquid Glass Buttons */
+.btn-primary,
+.btn-liquid-primary {
+    background: linear-gradient(135deg, #fa7b17 0%, #ea580c 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    box-shadow: 0 8px 24px rgba(250, 123, 23, 0.32), inset 0 1px 1.5px rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary:hover,
+.btn-liquid-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(250, 123, 23, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+}
+
+.btn-liquid-glass {
+    background: var(--liquid-glass-bg) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid var(--liquid-glass-border) !important;
+    color: var(--text-heading) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05), inset 0 1px 1px var(--liquid-glass-highlight) !important;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.btn-liquid-glass:hover {
+    transform: translateY(-2px);
+    border-color: var(--brand) !important;
+    box-shadow: 0 10px 26px rgba(250, 123, 23, 0.18), inset 0 1px 1px var(--liquid-glass-highlight) !important;
+    color: var(--brand) !important;
+}
+
+/* Liquid Glass Category Cards */
+.category-card {
+    background: var(--liquid-glass-bg) !important;
+    backdrop-filter: blur(18px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(190%) !important;
+    border: 1px solid var(--liquid-glass-border) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04), inset 0 1px 1px var(--liquid-glass-highlight) !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+    position: relative;
+}
+
+.category-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(250, 123, 23, 0.12), inset 0 1px 1.5px var(--liquid-glass-highlight) !important;
+    border-color: rgba(250, 123, 23, 0.45) !important;
+}
+
+/* Liquid Glass Listing Cards */
+.listing-card {
+    background: var(--liquid-glass-bg) !important;
+    backdrop-filter: blur(16px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+    border: 1px solid var(--liquid-glass-border) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05), inset 0 1px 1px var(--liquid-glass-highlight) !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.listing-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.12), inset 0 1px 1.5px var(--liquid-glass-highlight) !important;
+    border-color: rgba(250, 123, 23, 0.35) !important;
+}
+
+/* Floating Glass Heart (Like) Button */
+.like-btn {
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+    border-radius: 50%;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+[data-bs-theme="dark"] .like-btn {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.like-btn:hover {
+    transform: scale(1.15);
+    background: #ffffff !important;
+}
+
+/* Liquid Glass Auth Cards */
+.auth-card {
+    background: var(--liquid-glass-bg) !important;
+    backdrop-filter: blur(28px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+    border: 1px solid var(--liquid-glass-border) !important;
+    box-shadow: 0 30px 80px rgba(15, 23, 42, 0.14), inset 0 1px 2px var(--liquid-glass-highlight) !important;
+    border-radius: 28px !important;
+}
+
+/* Liquid Glass Slot Rate Cards */
+.slot-rate-card {
+    background: var(--liquid-glass-bg) !important;
+    backdrop-filter: blur(20px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
+    border: 1px solid var(--liquid-glass-border) !important;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05), inset 0 1px 1px var(--liquid-glass-highlight) !important;
+    border-radius: 22px !important;
+}
+
+.slot-rate-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--brand) !important;
+    box-shadow: 0 22px 50px rgba(250, 123, 23, 0.15), inset 0 1px 1.5px var(--liquid-glass-highlight) !important;
+}
+
+/* ======================================================
+   LIVE CHAT AI - LIQUID GLASS WIDGET STYLES
+   ====================================================== */
+
+.chat-launcher-btn {
+    position: fixed;
+    bottom: 26px;
+    right: 26px;
+    z-index: 1060;
+    height: 56px;
+    padding: 0 22px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #fa7b17 0%, #1e4bb8 100%) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+    box-shadow: 0 12px 35px rgba(250, 123, 23, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.75) !important;
+    backdrop-filter: blur(14px) saturate(180%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.chat-launcher-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 18px 45px rgba(250, 123, 23, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.9) !important;
+}
+
+.chat-launcher-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.chat-pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50px;
+    border: 2px solid rgba(250, 123, 23, 0.6);
+    top: 0;
+    left: 0;
+    animation: chatPulse 2.4s infinite cubic-bezier(0.25, 1, 0.5, 1);
+    pointer-events: none;
+}
+
+@keyframes chatPulse {
+    0% { transform: scale(0.95); opacity: 0.9; }
+    70% { transform: scale(1.28); opacity: 0; }
+    100% { transform: scale(1.3); opacity: 0; }
+}
+
+.chat-unread-badge {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Chat Window */
+.chat-window {
+    position: fixed;
+    bottom: 96px;
+    right: 26px;
+    z-index: 1065;
+    width: 390px;
+    max-width: calc(100vw - 32px);
+    height: 580px;
+    max-height: calc(100vh - 120px);
+    background: var(--liquid-glass-bg) !important;
+    backdrop-filter: blur(28px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+    border: 1px solid var(--liquid-glass-border) !important;
+    box-shadow: 0 28px 75px rgba(0, 0, 0, 0.22), inset 0 1px 1.5px var(--liquid-glass-highlight) !important;
+    border-radius: 26px !important;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: chatSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes chatSlideUp {
+    from { opacity: 0; transform: translateY(30px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Chat Header */
+.chat-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #fa7b17 100%);
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.chat-ai-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.chat-ai-avatar .status-indicator {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #22c55e;
+    border: 2px solid #ffffff;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 3px;
+    animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* Suggested Question Chips */
+.chat-chips-scroll {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+    overflow-x: auto;
+    background: rgba(0, 0, 0, 0.02);
+    border-bottom: 1px solid var(--liquid-glass-border);
+    white-space: nowrap;
+    scrollbar-width: none;
+}
+.chat-chips-scroll::-webkit-scrollbar { display: none; }
+
+.chat-chip {
+    background: rgba(250, 123, 23, 0.08);
+    border: 1px solid rgba(250, 123, 23, 0.24);
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    color: var(--bs-body-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+.chat-chip:hover {
+    background: var(--brand);
+    color: #ffffff;
+    border-color: var(--brand);
+    transform: translateY(-1px);
+}
+
+/* Messages Area */
+.chat-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scroll-behavior: smooth;
+}
+
+.chat-body::-webkit-scrollbar {
+    width: 5px;
+}
+.chat-body::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+}
+
+/* Message Bubbles */
+.chat-msg-row {
+    display: flex;
+    gap: 8px;
+    max-width: 88%;
+}
+
+.chat-msg-row.user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.chat-msg-row.ai {
+    align-self: flex-start;
+}
+
+.chat-bubble {
+    padding: 12px 16px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    position: relative;
+}
+
+.chat-bubble.user {
+    background: linear-gradient(135deg, #fa7b17 0%, #ea580c 100%);
+    color: #ffffff;
+    border-radius: 18px 18px 4px 18px;
+    box-shadow: 0 4px 14px rgba(250, 123, 23, 0.25);
+}
+
+.chat-bubble.ai {
+    background: var(--liquid-glass-bg);
+    color: var(--bs-body-color);
+    border: 1px solid var(--liquid-glass-border);
+    border-radius: 18px 18px 18px 4px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05), inset 0 1px 1px var(--liquid-glass-highlight);
+}
+
+.chat-time {
+    font-size: 10px;
+    opacity: 0.65;
+    margin-top: 4px;
+    text-align: right;
+}
+
+/* Typing Indicator */
+.chat-typing-indicator {
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+}
+
+.chat-typing-indicator .dot {
+    width: 6px;
+    height: 6px;
+    background: var(--brand);
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite ease-in-out both;
+}
+.chat-typing-indicator .dot:nth-child(1) { animation-delay: -0.32s; }
+.chat-typing-indicator .dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typingBounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* Footer / Input */
+.chat-footer {
+    padding: 12px 14px;
+    border-top: 1px solid var(--liquid-glass-border);
+    background: rgba(0, 0, 0, 0.015);
+}
+
+.chat-mic-btn {
+    border-radius: 50px 0 0 50px !important;
+    background: var(--liquid-glass-bg) !important;
+    border: 1px solid var(--liquid-glass-border) !important;
+    border-right: none !important;
+    padding: 0 14px;
+    transition: all 0.2s ease;
+}
+.chat-mic-btn.listening {
+    background: rgba(239, 68, 68, 0.15) !important;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+}
+.chat-input {
+    background: var(--liquid-glass-bg) !important;
+    border: 1px solid var(--liquid-glass-border) !important;
+    border-radius: 0 !important;
+    font-size: 13.5px;
+    padding: 10px 14px;
+    color: var(--bs-body-color) !important;
+}
+
+.chat-send-btn {
+    border-radius: 0 50px 50px 0 !important;
+    padding: 0 18px;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+.chat-disclaimer {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 6px;
+}
+
+/* Chat Card Buttons inside response */
+.chat-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 50px;
+    margin-top: 6px;
+    margin-right: 4px;
+    text-decoration: none !important;
+}
+
+@media (max-width: 480px) {
+    .chat-window {
+        bottom: 84px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        height: 520px;
+    }
+}
+
+/* =============================================
+   SPECIAL OFFERS & DEALS (LIQUID SYSTEM)
+   ============================================= */
+.offer-card {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.offer-card:hover {
+    transform: translateY(-6px) scale(1.01);
+}
+@keyframes liveSavePulse {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.8; }
+}
+.pulse-dot {
+    animation: liveSavePulse 2s infinite ease-in-out;
+}
+
+/* =============================================
+   CROSS-DEVICE MOBILE & DESKTOP RESPONSIVE POLISH
+   ============================================= */
+html, body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+img, video, svg {
+    max-width: 100%;
+}
+
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 767.98px) {
+    .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+    .navbar-brand img {
+        max-height: 32px;
+    }
+    .carousel-inner {
+        height: 270px !important;
+    }
+    .btn-lg {
+        font-size: 0.98rem;
+        padding: 0.65rem 1rem;
+    }
+    #portalTabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+    }
+    #portalTabs::-webkit-scrollbar {
+        display: none;
+    }
+    #portalTabs .nav-link {
+        white-space: nowrap;
+        font-size: 13px;
+        padding: 8px 14px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .listing-img-wrapper {
+        height: 175px;
+    }
+    .portal-hero {
+        padding: 18px 16px !important;
+        border-radius: 16px !important;
+    }
+}
+
+
+
+
+
